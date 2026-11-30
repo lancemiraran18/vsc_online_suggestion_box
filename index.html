@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suggestion Box · Veritas College of Irosin</title><meta name="description" content="Share suggestions, feedback and concerns with the Student Council.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="assets/compat.js"></script><script src="assets/theme.js"></script><script src="assets/icons.js"></script><script src="assets/brand.js"></script><script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("in")),1200)</script><link rel="stylesheet" href="assets/app.css">
+<style id="fx">
+/* ---------- Message drops into the suggestion box ---------- */
+@keyframes dpIn{from{opacity:0}}
+@keyframes dpOut{to{opacity:0}}
+@keyframes dpRise{from{opacity:0;transform:translateY(34px) scale(.94)}}
+@keyframes dpDraw{to{stroke-dashoffset:0}}
+#formBox.fold{transition:transform .42s cubic-bezier(.5,0,.2,1),opacity .36s ease,filter .36s ease;transform:scale(.9) translateY(10px);opacity:0;filter:blur(3px);pointer-events:none}
+.dp{position:fixed;inset:0;z-index:2000;overflow:hidden;cursor:pointer;touch-action:none;overscroll-behavior:contain}
+.dp-scrim{position:absolute;inset:0;background:rgba(9,14,38,.6);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:dpIn .3s ease both}
+.dp-stage{position:absolute;left:50%;top:clamp(200px,56%,calc(100% - 170px));width:200px;height:140px;margin-left:-100px;transform-origin:50% 100%}
+.dp-shadow{position:absolute;left:8px;right:8px;bottom:-16px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 70%);animation:dpRise .55s cubic-bezier(.2,.9,.25,1.1) both}
+.dp-top{position:absolute;left:-6px;right:-6px;top:0;height:22px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#8ea6ff,#5373ea);z-index:1;animation:dpRise .55s cubic-bezier(.2,.9,.25,1.1) both}
+.dp-slot{position:absolute;left:34px;right:34px;top:4px;height:11px;border-radius:99px;background:#070b27;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 0 0 2px #e9b44c}
+.dp-front{position:absolute;left:0;right:0;top:12px;bottom:0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#3059e6,#1b35a0);z-index:3;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);animation:dpRise .55s cubic-bezier(.2,.9,.25,1.1) both}
+.dp-front::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(rgba(5,9,40,.55),transparent)}
+.dp-front span{position:absolute;left:0;right:0;top:30px;text-align:center;font:italic 600 15px/1 Fraunces,Georgia,serif;color:#fff;opacity:.92}
+.dp-note{position:absolute;left:50%;top:-164px;width:232px;height:148px;margin-left:-116px;z-index:5;box-sizing:border-box;padding:14px 16px;overflow:hidden;opacity:0;transform-origin:50% 100%;background:#fffdf8;color:#1b2250;border-radius:14px;border-top:4px solid #e9b44c;box-shadow:0 22px 50px rgba(5,10,40,.45);text-align:left}
+.dp-note small{display:inline-block;margin:0 0 8px;padding:5px 9px;border-radius:99px;background:#e7ecff;color:#2547c4;font:700 11px/1 'Plus Jakarta Sans',system-ui,sans-serif}
+.dp-note b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 16px/1.22 Fraunces,Georgia,serif;color:#1b2250}
+.dp-note p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:6px 0 0;font:500 12px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;color:#4b5280}
+.dp-ck{position:absolute;left:50%;top:64px;width:56px;height:56px;margin-left:-28px;z-index:4;transform:scale(0)}
+.dp-ck circle{fill:#14a38b;stroke:none}
+.dp-ck path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.dp.ok .dp-ck path{animation:dpDraw .4s .14s ease forwards}
+.dp.out{pointer-events:none}
+.dp.out .dp-scrim{animation:dpOut .3s ease forwards}
+.dp.out .dp-stage{animation:dpOut .26s ease forwards}
+
+/* ---------- Image viewer (centered, responsive) ---------- */
+html.lb-open{overflow:hidden}
+img[data-lb]{cursor:zoom-in}
+img[data-lb]:focus-visible{outline:3px solid #2547c4;outline-offset:3px}
+dialog#lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;outline:0;color:#fff}
+dialog#lb[open]{display:block}
+dialog#lb::backdrop{background:rgba(7,11,30,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:dpIn .28s ease both}
+dialog#lb.closing::backdrop{animation:dpOut .24s ease forwards}
+dialog#lb .lb-st{box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;--lbp:calc(max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px)) + 62px);padding:var(--lbp) max(16px,env(safe-area-inset-right,0px)) var(--lbp) max(16px,env(safe-area-inset-left,0px))}
+@media (max-height:520px){dialog#lb .lb-st{--lbp:max(16px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px))}}
+dialog#lb #lbi{display:block;flex:none;width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;margin:0;object-fit:contain;border-radius:14px;background:#0d1230;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);cursor:default;-webkit-user-select:none;user-select:none}
+dialog#lb .lb-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:2;width:46px;height:46px;min-width:0;padding:0;margin:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;box-shadow:none;cursor:pointer;transition:background .2s,transform .2s}
+dialog#lb .lb-x:hover{background:rgba(255,255,255,.28)}
+dialog#lb .lb-x:active{transform:scale(.92)}
+dialog#lb .lb-x:focus-visible{outline:3px solid #e9b44c;outline-offset:3px}
+dialog#lb .lb-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.dp *,dialog#lb::backdrop{animation:none!important}}
+</style>
+</head><body>
+<nav><div class="wrap"><div class="logo"><i>V</i><span data-b="nav">VCI Suggestion Box</span></div><div><a href="#share">Share</a><a href="#track">Track</a><a href="#updates">Updates</a><a href="#faq">How it works</a><button class="tg" aria-label="Switch light or dark mode"></button></div></div></nav>
+<header class="hero wrap"><div class="hl"><span class="badge" data-b="badge">Veritas College of Irosin · Student Council</span><br><br>
+<h1>Your voice shapes <em>our campus.</em></h1>
+<p>Share ideas, feedback or concerns in under two minutes. Every message is anonymous — then track what happens next with your private code.</p>
+<a class="btn" href="#share" style="text-decoration:none;display:inline-block">Send feedback</a> <a class="btn ghost" href="#track" style="text-decoration:none;display:inline-block">Track a submission</a></div><div class="hr"><div class="fc a"><b>More shaded seats at the quad</b><br><span class="badge">Under Review</span></div><div class="fc b"><b>Canteen: add veggie options</b><br><span class="badge Resolved">Resolved</span></div><div class="fc c"><svg class="i"><use href="#i-lock"/></svg> 100% anonymous</div></div></header>
+
+<section class="wrap rv" style="padding-top:6px"><div class="grid how-row">
+<div class="card hw c1"><i><svg class="i"><use href="#i-pen"/></svg></i><h3>Write it</h3><p class="mute">Pick a category and tell us what's on your mind.</p></div>
+<div class="card hw c2"><i><svg class="i"><use href="#i-key"/></svg></i><h3>Get a code</h3><p class="mute">A private code lets you check progress anytime.</p></div>
+<div class="card hw c3"><i><svg class="i"><use href="#i-trend"/></svg></i><h3>See it happen</h3><p class="mute">Follow the status and read the council's reply.</p></div></div></section>
+<section id="share" class="wrap rv"><h2>Send a suggestion</h2><p class="mute" style="margin:8px 0 22px">Takes about two minutes.</p>
+<form class="card" id="f" autocomplete="off"><div class="notice hide" id="setup">Preview mode: add your Supabase URL and key in <code>assets/config.js</code> to turn on sending and tracking.</div>
+<div id="formBox"><label class="q">What are you sharing?</label><div class="chips" id="kinds"></div>
+<label class="q" for="cat">Which category fits best?</label><select id="cat" required></select>
+<label class="q">Title</label><input id="title" maxlength="120" required placeholder="A short summary">
+<label class="q row">Details <small class="mute"><span id="cnt">0</span>/3000</small></label><textarea id="body" maxlength="3000" required placeholder="Tell us what happened, what you'd like to change, and why."></textarea>
+<input id="hp" class="hide" tabindex="-1">
+<p class="mute" style="margin-top:14px;font-size:.88rem"><svg class="i"><use href="#i-lock"/></svg> Always anonymous — we never ask for your name.</p><div class="quota" id="quota"></div><button class="btn" id="send" style="width:100%">Submit</button>
+<p class="mute" style="font-size:.82rem;margin-top:12px">Not for emergencies or urgent safeguarding — please speak to a teacher or school officer directly.</p></div>
+<div id="done" class="hide" style="text-align:center"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h2>Message sent</h2><p class="mute">Save this private code to track your submission.</p><div class="code" id="ref"></div>
+<label style="display:flex;gap:8px;justify-content:center;align-items:center;font-weight:600;margin:6px 0 16px"><input type="checkbox" id="rem" style="width:18px;height:18px"> Remember this code on this device</label><button class="btn ghost" type="button" id="copy">Copy code</button> <button class="btn" type="button" id="again">Send another</button></div>
+</form></section>
+
+<section id="track" class="wrap rv"><h2>Track your submission</h2><p class="mute" style="margin:8px 0 22px">Enter the private code you received.</p>
+<div class="card"><form class="row" id="tf" style="flex-wrap:nowrap"><input id="tcode" placeholder="VCI-XXXX-XXXX" style="text-transform:uppercase;font-weight:700"><button class="btn">Check</button></form><div id="tres"></div><div id="mine" class="mine"></div></div></section>
+
+<section id="updates" class="wrap rv"><h2>You spoke. We acted.</h2><p class="mute" style="margin:8px 0 22px">Approved updates from the Student Council and school.</p><div class="chips" id="ufil" style="margin-bottom:18px"></div><div class="grid" id="ulist"></div></section>
+
+<section id="faq" class="wrap rv"><h2>How submissions are handled</h2><p class="mute" style="margin:8px 0 24px;max-width:640px">From the moment you press Submit, every message follows the same steps, so nothing gets lost and you always know where it stands.</p>
+<div class="flow"><div class="fs"><b>1</b><h4>You submit</h4><p>Your message is saved securely and you receive a private reference code.</p></div>
+<div class="fs"><b>2</b><h4>It is reviewed</h4><p>A Student Council reviewer reads it, with a target of 3 school days, and sets its priority.</p></div>
+<div class="fs"><b>3</b><h4>It is routed</h4><p>It goes to the council or the right school office, and the status changes to Under Review or In Progress.</p></div>
+<div class="fs"><b>4</b><h4>Action is taken</h4><p>The council acts on it or raises it with the administration. You may receive a message or a photo as proof.</p></div>
+<div class="fs"><b>5</b><h4>You get an answer</h4><p>Every message ends as Resolved or Declined. A declined message always comes with a written reason.</p></div>
+<div class="fs"><b>6</b><h4>The school sees the results</h4><p>Totals by category help council reports, and approved improvements are posted under Updates, without names.</p></div></div>
+<div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><div class="card info"><h3>How your message becomes action</h3><ul><li>Reviewers sort messages by priority, so urgent items come first.</li><li>Anything still unanswered stays on the council's "Needs attention" list until it is closed.</li><li>Recurring topics are counted by category, which gives the council evidence for its recommendations.</li></ul></div>
+<div class="card info"><h3>If a message is declined</h3><ul><li>You will always see a written reason on your tracking page.</li><li>A decline is not the end. You can send a new message with more details.</li></ul></div>
+<div class="card info"><h3>Two-way conversation</h3><ul><li>Reviewers can message you and attach photos as proof of progress.</li><li>When they allow replies, you can answer right on your tracking page.</li></ul></div>
+<div class="card info"><h3>Confidential concerns</h3><ul><li>We never ask for your name.</li><li>Sensitive items are visible only to specifically authorized staff.</li><li>This is not for emergencies. For urgent safety matters, speak to a teacher, the guidance office or a school officer.</li></ul></div></div>
+<div class="card" style="margin-top:22px"><details><summary>Is anonymous really anonymous?</summary><p>Every message is anonymous: we never ask for your name or contact. To prevent spam, each device may send 3 messages a day using a random code that is not linked to your message. The hosting platform may still keep ordinary technical logs, so we can't promise complete anonymity.</p></details>
+<details><summary>Who can read my message?</summary><p>Only authorized Student Council officers and designated school personnel. Sensitive concerns are limited to specifically authorized staff.</p></details>
+<details><summary>What if I lose my code?</summary><p>Codes can't be recovered because we don't know who sent a message. After sending, tick "Remember this code on this device", or save it somewhere safe.</p></details></div></section>
+<footer class="wrap mute" style="padding:30px 20px 40px;font-size:.85rem"><span data-b="foot"></span></footer>
+<div class="burstBox" id="burstBox"></div><dialog id="lb" aria-label="Image preview"><button class="lb-x" type="button" aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lb-st"><img id="lbi" alt=""></div></dialog><div class="tabbar"><a href="#share"><b><svg class="i"><use href="#i-pen"/></svg></b>Share</a><a href="#track"><b><svg class="i"><use href="#i-search"/></svg></b>Track</a><a href="#updates"><b><svg class="i"><use href="#i-megaphone"/></svg></b>Updates</a><a href="#faq"><b><svg class="i"><use href="#i-shield"/></svg></b>Process</a></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script>
+<script>
+let sb;try{sb=supabase.createClient(CFG.url,CFG.key)}catch(e){}
+const READY=!!sb&&!/YOUR_/.test(CFG.url);if(!READY)sb={rpc:async()=>({error:{message:'setup'}}),auth:{getSession:async()=>({data:{session:null}}),signInWithPassword:async()=>({error:{message:'setup'}}),signOut:async()=>{}},from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:async()=>({data:[]})};return q}};
+BRAND.load(sb);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KINDS=['Suggestion','Concern','Feedback'],CATS=['Academics','School Facilities','Canteen','Student Services','School Events','Student Council','Other Concerns'],ST=['Received','Under Review','In Progress','Resolved'];
+let kind=KINDS[0],last;const codes=()=>{try{return JSON.parse(localStorage.vciCodes||'[]')}catch(e){return[]}};const EM={Suggestion:'',Concern:'',Feedback:''},CE={};
+function chips(){$('kinds').innerHTML=KINDS.map(x=>`<span class="chip ${kind==x?'on':''}" data-v="${x}">${x}</span>`).join('')}
+$('kinds').onclick=e=>{if(e.target.dataset.v){kind=e.target.dataset.v;chips()}};chips();
+$('cat').innerHTML='<option value="" disabled selected>Choose a category…</option>'+CATS.map(c=>`<option value="${c}">${c}</option>`).join('');
+$('body').oninput=()=>$('cnt').textContent=$('body').value.length;
+const LIM=3,day=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Manila'}),dev=localStorage.vciDev||(localStorage.vciDev=crypto.randomUUID());
+const used=()=>{try{const q=JSON.parse(localStorage.vciQ||'{}');return q.d==day()?q.n:0}catch(e){return 0}},setUsed=n=>localStorage.vciQ=JSON.stringify({d:day(),n});
+function quota(){const l=Math.max(0,LIM-used());$('quota').innerHTML=[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')+`<span>${l>0?l+' of '+LIM+' messages left today':'Daily limit reached — come back tomorrow'}</span>`;$('send').disabled=l<=0}
+function burst(){const cs=['#2547c4','#e9b44c','#14a38b','#e5484d','#8aa0ff'];for(let i=0;i<46;i++){const s=document.createElement('i'),a=Math.random()*6.28,d=120+Math.random()*260;s.className='bt';s.style.cssText=`background:${cs[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-80}px;--r:${Math.random()*720}deg;border-radius:${i%3?'2px':'50%'}`;$('burstBox').append(s);setTimeout(()=>s.remove(),1400)}}
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mailIn(m,from,done){
+if(reduce()){done();return}
+const o=document.createElement('div');o.className='dp';o.setAttribute('aria-hidden','true');
+o.innerHTML='<div class="dp-scrim"></div><div class="dp-stage"><i class="dp-shadow"></i><div class="dp-top"><i class="dp-slot"></i></div><div class="dp-note"><small></small><b></b><p></p></div><div class="dp-front"><span>Suggestion box</span></div><svg class="dp-ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>';
+const n=o.querySelector('.dp-note'),st=o.querySelector('.dp-stage'),ck=o.querySelector('.dp-ck');
+n.children[0].textContent=m.k;n.children[1].textContent=m.t;n.children[2].textContent=m.b;
+const fr=from.getBoundingClientRect(),vt=Math.max(fr.top,0),vb=Math.min(fr.bottom,innerHeight),sx=fr.left+fr.width/2,sy=vb>vt?(vt+vb)/2:innerHeight/2;
+from.classList.add('fold');document.body.append(o);
+const r=n.getBoundingClientRect(),dx=sx-(r.left+r.width/2),dy=sy-(r.top+r.height/2),
+t=(x,y,s,a)=>`translate(${x}px,${y}px) rotate(${a}deg) scale(${s})`;
+n.animate([
+{transform:t(dx,dy,.5,-8),opacity:0,offset:0,easing:'cubic-bezier(.2,.9,.3,1.25)'},
+{transform:t(dx,dy,1,-3),opacity:1,offset:.17,easing:'cubic-bezier(.45,0,.2,1)'},
+{transform:t(dx*.35,dy*.35-46,1.04,-7),opacity:1,offset:.38,easing:'cubic-bezier(.3,0,.2,1)'},
+{transform:t(0,0,1,0),opacity:1,offset:.6,easing:'cubic-bezier(.5,0,.3,1)'},
+{transform:t(0,0,.55,0),opacity:1,offset:.72,easing:'cubic-bezier(.55,0,.9,.5)'},
+{transform:t(0,118,.55,0),opacity:1,offset:1}],{duration:1500,fill:'forwards'});
+let fin=false;const T=[],later=(f,ms)=>T.push(setTimeout(f,ms));
+const thump=()=>{o.classList.add('ok');
+st.animate([{transform:'scale(1)'},{transform:'scale(1.04,.9)',offset:.3},{transform:'scale(.99,1.04)',offset:.62},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+ck.animate([{transform:'scale(0)'},{transform:'scale(1.18)',offset:.6},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'})};
+const finish=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);o.classList.add('out');from.classList.remove('fold');done();setTimeout(()=>o.remove(),340)};
+o.onclick=finish;o.addEventListener('wheel',e=>e.preventDefault(),{passive:false});o.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+later(()=>n.style.zIndex=2,900);later(thump,1460);later(finish,2200)}
+function typeCode(c){const el=$('ref'),ch='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let n=0;const t=setInterval(()=>{n++;el.textContent=c.split('').map((x,i)=>x=='-'||i<n/2?x:ch[Math.random()*ch.length|0]).join('');if(n>=c.length*2){clearInterval(t);el.textContent=c}},40)}
+const tabs=[...document.querySelectorAll('.tabbar a')],spy=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))),{rootMargin:'-35% 0px -55% 0px'});['share','track','updates','faq'].forEach(i=>spy.observe($(i)));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)};
+$('f').onsubmit=async e=>{e.preventDefault();if($('hp').value||used()>=LIM)return;const b=$('send');b.disabled=true;b.innerHTML='<span class="sp"></span> Sending…';
+const {data,error}=await sb.rpc('submit_suggestion',{p_kind:kind,p_category:$('cat').value,p_title:$('title').value.trim(),p_body:$('body').value.trim(),p_device:dev});
+b.textContent='Submit';if(error){if(/limit/.test(error.message))setUsed(LIM);quota();return toast(error.message=='setup'?'Not connected to Supabase yet — see assets/config.js':/limit/.test(error.message)?"You've reached today's limit of 3 messages.":'Could not send. Please check your entries and try again.')}
+last={c:data,t:$('title').value.trim()};$('rem').checked=false;setUsed(used()+1);quota();
+const note={k:kind,t:last.t,b:$('body').value.trim()};
+mailIn(note,$('formBox'),()=>{$('formBox').classList.add('hide');$('done').classList.remove('hide');$('done').classList.add('pop');typeCode(data);$('done').scrollIntoView({behavior:'smooth',block:'center'});$('f').reset();$('cnt').textContent='0';setTimeout(burst,180)})};
+function myCodes(){const l=codes();$('mine').innerHTML=l.length?'<p class="mute" style="font-size:.82rem;margin:18px 0 8px">Saved on this device</p><div class="chips">'+l.map(x=>`<span class="chip" data-c="${esc(x.c)}" title="${esc(x.t)}">${esc(x.c)}</span>`).join('')+'</div>':''}
+$('rem').onchange=()=>{let l=codes().filter(x=>x.c!=last.c);if($('rem').checked)l.unshift(last);localStorage.vciCodes=JSON.stringify(l.slice(0,8));myCodes()};
+$('mine').onclick=e=>{if(e.target.dataset.c){$('tcode').value=e.target.dataset.c;$('tf').requestSubmit();$('tcode').scrollIntoView({block:'center',behavior:'smooth'})}};myCodes();
+quota();if(!READY)$('setup').classList.remove('hide');
+$('copy').onclick=()=>{navigator.clipboard.writeText($('ref').textContent);const c=$('copy');c.textContent='Copied';setTimeout(()=>c.textContent='Copy code',1800)};
+$('again').onclick=()=>{$('done').classList.add('hide');$('done').classList.remove('pop');$('formBox').classList.remove('hide')};
+let tcur='',tmr;const IMG=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/,ft=d=>new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+async function track(code,quiet){const r=$('tres');if(!quiet)r.innerHTML='<p class="mute" style="margin-top:14px">Looking…</p>';
+const {data:s,error}=await sb.rpc('track_thread',{p_ref:code});if(error||!s){clearInterval(tmr);return r.innerHTML=`<p style="margin-top:16px">${error&&error.message=='setup'?'Not connected to Supabase yet.':'No submission found for that code. Double-check and try again.'}</p>`}
+tcur=code;const i=ST.indexOf(s.status),typed=($('rbody')||{}).value||'',ms=s.messages||[];
+r.innerHTML=`<div style="margin-top:20px" class="row"><h3>${esc(s.title)}</h3><span class="badge ${s.status}">${s.status}</span></div><p class="mute">${esc(s.kind)} · ${esc(s.category)} · sent ${new Date(s.created_at).toLocaleDateString()}${s.updated_at?' · last update '+new Date(s.updated_at).toLocaleDateString():''}</p>`+
+(s.status=='Declined'?`<div class="why"><b>Why this was declined</b><p>${esc(s.decline_reason||'No reason was recorded.')}</p></div>`:`<div class="steps">${ST.map((x,k)=>`<div class="${k<=i?'done':''}" style="--i:${k}">${x}</div>`).join('')}</div>`)+
+(s.response?`<div class="card note"><b>Official reply</b><p>${esc(s.response)}</p></div>`:'')+
+`<h4 class="sub">Conversation</h4><div class="chat" id="chat">${ms.length?ms.map(m=>`<div class="b ${m.from=='student'?'me':''}"><span>${m.from=='staff'?'Student Council':'You'} · ${ft(m.at)}</span>${m.body?`<p>${esc(m.body)}</p>`:''}${m.image&&IMG.test(m.image)?`<img src="${m.image}" alt="Photo from the council" data-lb="1" tabindex="0" role="button" aria-label="View photo larger">`:''}</div>`).join(''):'<p class="mute" style="font-size:.9rem">No messages yet. The council may post updates or photo proof here.</p>'}</div>`+
+(s.replies_open?`<form id="rf" class="rf"><textarea id="rbody" maxlength="1000" required placeholder="Write a reply to the council…"></textarea><button class="btn" id="rsend">Send</button></form>`:`<p class="mute" style="font-size:.85rem;margin-top:12px">Replies are off for this message. The council can turn them on if they need more details from you.</p>`)+
+`<details class="tl"><summary class="sub" style="cursor:pointer">Progress history</summary><ul style="padding:0">${(s.events||[]).map(e=>`<li><b>${e.detail=='Received'?'Received':'Status changed to '+esc(e.detail)}</b> · ${ft(e.at)}</li>`).join('')}</ul></details>`;
+if($('rbody'))$('rbody').value=typed;const c=$('chat');c.scrollTop=c.scrollHeight;clearInterval(tmr);tmr=setInterval(()=>{if(!document.hidden&&!(($('rbody')||{}).value))track(tcur,true)},30000)}
+$('tf').onsubmit=e=>{e.preventDefault();const c=$('tcode').value.trim().toUpperCase();if(c)track(c)};
+$('tres').addEventListener('submit',async e=>{if(e.target.id!='rf')return;e.preventDefault();const b=$('rsend');b.disabled=true;const {error}=await sb.rpc('student_reply',{p_ref:tcur,p_body:$('rbody').value.trim()});b.disabled=false;
+if(error)return toast(/limit/.test(error.message)?'Daily reply limit reached for this message.':/closed/.test(error.message)?'Replies are closed for this message.':'Could not send your reply.');$('rbody').value='';await track(tcur,true);toast('Reply sent')});
+$('tres').addEventListener('click',e=>{if(e.target.dataset.lb)openLb(e.target)});
+const lb=$('lb'),lbi=$('lbi');let lbFrom=null;
+const lbMove=f=>{const to=lbi.getBoundingClientRect();return{x:f.left+f.width/2-(to.left+to.width/2),y:f.top+f.height/2-(to.top+to.height/2),s:Math.max(.05,Math.min(f.width/to.width,f.height/to.height))}};
+function openLb(t){lbFrom=t;lbi.getAnimations().forEach(a=>a.cancel());
+const h=t.closest('.up')&&t.closest('.up').querySelector('h3');lbi.alt=t.getAttribute('alt')||(h?h.textContent:'')||'Image preview';
+lbi.style.visibility='hidden';lbi.src=t.src;document.documentElement.classList.add('lb-open');if(!lb.open)lb.showModal();
+const go=()=>{lbi.style.visibility='';if(reduce()||!lb.open)return;const f=t.getBoundingClientRect();if(!f.width||!lbi.getBoundingClientRect().width)return;const k=lbMove(f);
+lbi.animate([{transform:`translate(${k.x}px,${k.y}px) scale(${k.s})`,opacity:.15},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.85,.25,1)'})};
+lbi.decode?lbi.decode().then(go,go):go()}
+function closeLb(){if(!lb.open||lb.classList.contains('closing'))return;
+const end=()=>{lbi.getAnimations().forEach(a=>a.cancel());lb.close();lb.classList.remove('closing');document.documentElement.classList.remove('lb-open');lbi.removeAttribute('src')};
+if(reduce())return end();
+lb.classList.add('closing');let kf=[{transform:'none',opacity:1},{transform:'scale(.9)',opacity:0}];
+if(lbFrom&&lbFrom.isConnected){const f=lbFrom.getBoundingClientRect();if(f.width&&f.bottom>0&&f.top<innerHeight){const k=lbMove(f);kf=[{transform:'none',opacity:1},{transform:`translate(${k.x}px,${k.y}px) scale(${k.s})`,opacity:0}]}}
+lbi.animate(kf,{duration:240,easing:'cubic-bezier(.5,0,.75,.3)',fill:'forwards'});setTimeout(end,240)}
+lb.addEventListener('cancel',e=>{e.preventDefault();closeLb()});
+lb.addEventListener('click',e=>{if(e.target!==lbi)closeLb()});
+lb.addEventListener('close',()=>document.documentElement.classList.remove('lb-open'));
+const kopen=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.lb){e.preventDefault();openLb(e.target)}};
+$('tres').addEventListener('keydown',kopen);$('ulist').addEventListener('keydown',kopen);
+let UP=[],UCAT='';
+function drawUp(){const cats=[...new Set(UP.map(u=>u.category).filter(Boolean))];$('ufil').innerHTML=cats.length?['All',...cats].map(c=>`<span class="chip ${(UCAT||'All')==c?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join(''):'';
+const l=UP.filter(u=>!UCAT||u.category==UCAT).sort((a,b)=>(!!b.pinned-!!a.pinned)||(new Date(b.action_date||b.created_at)-new Date(a.action_date||a.created_at)));
+$('ulist').innerHTML=l.length?l.map(u=>`<article class="card up">${u.image&&IMG.test(u.image)?`<img class="cv" src="${u.image}" alt="" data-lb="1" tabindex="0" role="button" aria-label="View image larger">`:''}<div class="ubody"><div class="meta">${u.pinned?'<span class="badge">Pinned</span>':''}${u.category?`<span class="badge">${esc(u.category)}</span>`:''}<span class="badge ${(u.outcome||'Implemented').replace(/ /g,'')}">${esc(u.outcome||'Implemented')}</span></div><h3>${esc(u.title)}</h3><p class="mute clamp">${esc(u.body)}</p>${u.body.length>170?'<button class="more" data-more="1">Read more</button>':''}<small class="mute">${new Date(u.action_date||u.created_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}</small></div></article>`).join(''):'<p class="mute">No updates yet. They will appear here as ideas become action.</p>'}
+$('ufil').onclick=e=>{if(e.target.dataset.c){UCAT=e.target.dataset.c=='All'?'':e.target.dataset.c;drawUp()}};
+$('ulist').onclick=e=>{if(e.target.dataset.lb)openLb(e.target);if(e.target.dataset.more){const p=e.target.previousElementSibling;p.classList.toggle('clamp');e.target.textContent=p.classList.contains('clamp')?'Read more':'Show less'}};
+(async()=>{const {data}=await sb.from('updates').select('*').eq('published',true).order('created_at',{ascending:false}).limit(12);UP=data||[];drawUp()})();
+</script></body></html>
