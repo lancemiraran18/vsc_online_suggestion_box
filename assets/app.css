@@ -170,3 +170,40 @@ label.q{gap:0}
   .chip{min-height:42px;display:inline-flex;align-items:center}
   #kinds .chip{justify-content:center}
 }
+
+/* ================= accessibility helpers ================= */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-64px;z-index:3000;background:var(--btn);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+main:focus{outline:none}
+/* chips are real buttons now: keep them looking exactly like the old spans */
+button.chip{font-family:inherit;color:var(--ink);line-height:inherit;text-align:center}
+
+/* ================= live numbers in the hero ================= */
+.fc .sx{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.fc .sx b{font:600 2rem/1 Fraunces,Georgia,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fc .sx span{font-weight:700;color:var(--mute);font-size:.92rem}
+@media(max-width:720px){.fc .sx{margin-bottom:4px}.fc .sx b{font-size:1.5rem}.fc .sx span{font-size:.82rem}}
+
+/* ================= "Your submissions on this device" ================= */
+.mine:not(:empty){margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
+.ml{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mw{display:flex;gap:6px;align-items:stretch;min-width:0}
+.mc{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.mc:hover{border-color:var(--pri);transform:translateY(-1px)}
+.mc.new{border-color:var(--btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 16%,transparent)}
+.mt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+.mt b{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere;font-weight:700;line-height:1.35}
+.mt .badge{flex:none}
+.ms{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.8rem;color:var(--mute)}
+.ms code{font-family:ui-monospace,monospace;font-size:.78rem}
+.np{background:var(--btn);color:#fff;border-radius:99px;padding:2px 9px;font-weight:700;font-size:.72rem}
+.mx{flex:none;width:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);border-radius:14px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.mx:hover{color:var(--bad);border-color:var(--bad)}
+.mx .i{width:1.1em;height:1.1em}
+/* little red dot on the "Track" links when the council has replied */
+nav a.dotn{position:relative}
+nav a.dotn:after{content:'';position:absolute;top:-3px;right:-10px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.tabbar a.dotn b{position:relative}
+.tabbar a.dotn b:after{content:'';position:absolute;top:0;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid var(--card)}
