@@ -120,3 +120,20 @@ html.dlg-lock{scrollbar-gutter:auto}
   /* app.css resets select padding to 14px on phones, so long labels ran into the arrow */
   select{padding-right:40px;text-overflow:ellipsis}
 }
+
+/* ================= form alignment on phones (keep this block LAST) =================
+   1) iOS Safari sizes <input type=date> natively: it ignored width:100%, centered the
+      value and pushed the field past the card edge. Reset it so it behaves like the
+      other inputs.
+   2) .two / .two3 stacked rows had a 14px grid gap on top of each label's own top margin,
+      so spacing between fields was uneven (Category -> Outcome looked looser than
+      Outcome -> Date). Rows now rely on the label margin only, so every gap matches. */
+.two>*,.two3>*,.g2>*{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left;line-height:1.3;min-height:52px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;padding:0;min-height:1.3em}
+input[type=date]::-webkit-datetime-edit{padding:0}
+@media(max-width:900px){.two3{grid-template-columns:minmax(0,1fr);row-gap:0}}
+@media(max-width:720px){
+  .two{grid-template-columns:minmax(0,1fr);row-gap:0}
+  input[type=date]{min-height:56px}
+}
