@@ -25,15 +25,15 @@ body.adm {
 }
 
 :root[data-theme=dark] body.adm {
-  --ink: #e8e8ec;
-  --mute: #9a9aa4;
-  --bg: #0a0a0b;
-  --card: #131315;
-  --line: #26262b;
-  --pri: #8c9cff;
-  --btn: #5566f0;
-  --edge: #3b3b43;
-  --rule: #101012;
+  --ink: #f4f4f6;
+  --mute: #9c9c9e;
+  --bg: #1a1a1b;
+  --card: #1f1f22;
+  --line: #2b2b2e;
+  --pri: #9fb0ff;
+  --btn: #4255b3;
+  --edge: #3a3a3f;
+  --rule: #1f1f21;
   --y: #e9d062;
   --p: #e8a8c2;
   --m: #93d8b2;
@@ -502,11 +502,11 @@ body.adm .who * {
 :root[data-theme=dark] body.adm input,
 :root[data-theme=dark] body.adm select,
 :root[data-theme=dark] body.adm textarea {
-  background: #0f0f11;
+  background: #171719;
 }
 
 :root[data-theme=dark] body.adm .toast {
-  background: #1c1c21;
+  background: #2a2a2e;
   color: var(--ink);
   border: 1px solid var(--edge);
 }
@@ -522,4 +522,9 @@ body.adm .who * {
 :root[data-theme=dark] body.adm .nv em {
   background: var(--btn);
   color: #fff;
+}
+
+/* Deep charcoal sidebar, like the reference */
+:root[data-theme=dark] body.adm .side {
+  background: #151316;
 }
