@@ -137,3 +137,15 @@ input[type=date]::-webkit-datetime-edit{padding:0}
   .two{grid-template-columns:minmax(0,1fr);row-gap:0}
   input[type=date]{min-height:56px}
 }
+/* ================= live connection pill, unsaved-changes badge, "show more" ================= */
+.live{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.78rem;font-weight:700;color:var(--mute);margin-right:2px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.live.on{color:var(--ok)}
+.live.on i{background:var(--ok);box-shadow:0 0 0 0 #16a06b66;animation:lvp 2s infinite}
+@keyframes lvp{70%{box-shadow:0 0 0 7px #16a06b00}100%{box-shadow:0 0 0 0 #16a06b00}}
+@media(max-width:720px){.live{width:42px;height:42px;padding:0;justify-content:center;margin-right:0}.live span{display:none}}
+.ud{font-size:.74rem;font-weight:700;color:#a87510;background:#e9b44c33;padding:3px 10px;border-radius:99px;white-space:nowrap}
+[data-theme=dark] .ud{color:#ffd37a}
+.morebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);font-size:.86rem}
+.pulse{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.pills button:focus-visible,.chip:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
