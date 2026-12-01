@@ -25,15 +25,19 @@ body.adm {
 }
 
 :root[data-theme=dark] body.adm {
-  --ink: #f1f3ff;
-  --mute: #a9afdc;
-  --bg: #0e1230;
-  --card: #181d45;
-  --line: #2d3470;
-  --pri: #9aa8ff;
-  --btn: #4558ff;
-  --edge: #aeb8ff;
-  --rule: #161b45;
+  --ink: #e8e8ec;
+  --mute: #9a9aa4;
+  --bg: #0a0a0b;
+  --card: #131315;
+  --line: #26262b;
+  --pri: #8c9cff;
+  --btn: #5566f0;
+  --edge: #3b3b43;
+  --rule: #101012;
+  --y: #e9d062;
+  --p: #e8a8c2;
+  --m: #93d8b2;
+  --s: #92bde6;
 }
 
 body.adm h1,
@@ -388,7 +392,7 @@ body.adm dialog {
 }
 
 body.adm dialog::backdrop {
-  background: #0a0e2499;
+  background: #00000099;
 }
 
 body.adm .dgh {
@@ -484,4 +488,38 @@ body.adm .kpi *,
 body.adm .who,
 body.adm .who * {
   color: #151a3d;
+}
+
+/* ===== Dark theme polish: near-black, low glare ===== */
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+
+:root[data-theme=dark] body.adm ::selection {
+  background: #5566f066;
+}
+
+:root[data-theme=dark] body.adm input,
+:root[data-theme=dark] body.adm select,
+:root[data-theme=dark] body.adm textarea {
+  background: #0f0f11;
+}
+
+:root[data-theme=dark] body.adm .toast {
+  background: #1c1c21;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+}
+
+:root[data-theme=dark] body.adm .lgc:before {
+  background: #ffffff80;
+}
+
+:root[data-theme=dark] body.adm dialog::backdrop {
+  background: #000000b3;
+}
+
+:root[data-theme=dark] body.adm .nv em {
+  background: var(--btn);
+  color: #fff;
 }
