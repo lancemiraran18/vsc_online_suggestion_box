@@ -916,11 +916,11 @@ svg.ck path {
 }
 
 :root[data-theme=dark] {
-  --ink: #eceefc;
-  --mute: #9aa0c6;
-  --bg: #0d1020;
-  --card: #161a33f0;
-  --line: #272c52;
+  --ink: #e8e8ec;
+  --mute: #9a9aa4;
+  --bg: #0a0a0b;
+  --card: #131315;
+  --line: #26262b;
   --sh: 0 10px 40px -12px #000a;
   --pri: #8196ff;
   color-scheme: dark;
@@ -1133,8 +1133,8 @@ dialog .btn.ghost:focus-visible {
 }
 
 :root[data-theme=dark] {
-  --pri: #8aa0ff;
-  --btn: #4a63e0;
+  --pri: #8c9cff;
+  --btn: #5566f0;
   --sh: 0 1px 0 #ffffff0a,0 14px 32px -16px #000d;
 }
 
@@ -1392,7 +1392,7 @@ details.tl li b {
 }
 
 .lbx::backdrop {
-  background: #0a0e24b0;
+  background: #000000b0;
   backdrop-filter: blur(4px);
 }
 
@@ -1624,7 +1624,7 @@ label.q {
   bottom: 0;
   left: 0;
   z-index: 2100;
-  background: #0a0e2488;
+  background: #00000088;
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
