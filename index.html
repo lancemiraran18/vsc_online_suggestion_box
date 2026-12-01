@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Suggestion Box · Veritas College of Irosin</title><meta name="description" content="Share suggestions, feedback and concerns with the Student Council.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<script src="assets/compat.js"></script><script src="assets/theme.js"></script><script src="assets/icons.js"></script><script src="assets/brand.js"></script><script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("in")),1200)</script><link rel="stylesheet" href="assets/app.css">
+<script src="assets/compat.js"></script><script src="assets/theme.js"></script><script src="assets/icons.js"></script><script src="assets/brand.js"></script><script src="assets/media.js"></script><script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".rv").forEach(e=>e.classList.add("in")),1200)</script><link rel="stylesheet" href="assets/app.css">
 <style id="fx">
 /* ---------- Message drops into the suggestion box ---------- */
 @keyframes dpIn{from{opacity:0}}
@@ -49,11 +49,13 @@ dialog#lb .lb-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-
 @media (prefers-reduced-motion:reduce){.dp *,dialog#lb::backdrop{animation:none!important}}
 </style>
 </head><body>
-<nav><div class="wrap"><div class="logo"><i>V</i><span data-b="nav">VCI Suggestion Box</span></div><div><a href="#share">Share</a><a href="#track">Track</a><a href="#updates">Updates</a><a href="#faq">How it works</a><button class="tg" aria-label="Switch light or dark mode"></button></div></div></nav>
+<a class="skip" href="#main">Skip to content</a><div id="live" class="sr" role="status" aria-live="polite"></div>
+<nav aria-label="Primary"><div class="wrap"><div class="logo"><i>V</i><span data-b="nav">VCI Suggestion Box</span></div><div><a href="#share">Share</a><a href="#track">Track</a><a href="#updates">Updates</a><a href="#faq">How it works</a><button class="tg" aria-label="Switch light or dark mode"></button></div></div></nav>
+<main id="main" tabindex="-1">
 <header class="hero wrap"><div class="hl"><span class="badge" data-b="badge">Veritas College of Irosin · Student Council</span><br><br>
 <h1>Your voice shapes <em>our campus.</em></h1>
 <p>Share ideas, feedback or concerns in under two minutes. Every message is anonymous — then track what happens next with your private code.</p>
-<a class="btn" href="#share" style="text-decoration:none;display:inline-block">Send feedback</a> <a class="btn ghost" href="#track" style="text-decoration:none;display:inline-block">Track a submission</a></div><div class="hr"><div class="fc a"><b>More shaded seats at the quad</b><br><span class="badge">Under Review</span></div><div class="fc b"><b>Canteen: add veggie options</b><br><span class="badge Resolved">Resolved</span></div><div class="fc c"><svg class="i"><use href="#i-lock"/></svg> 100% anonymous</div></div></header>
+<a class="btn" href="#share" style="text-decoration:none;display:inline-block">Send feedback</a> <a class="btn ghost" href="#track" style="text-decoration:none;display:inline-block">Track a submission</a></div><div class="hr"><div class="fc a" id="fcA"><b>More shaded seats at the quad</b><br><span class="badge">Under Review</span></div><div class="fc b" id="fcB"><b>Canteen: add veggie options</b><br><span class="badge Resolved">Resolved</span></div><div class="fc c"><svg class="i"><use href="#i-lock"/></svg> 100% anonymous</div></div></header>
 
 <section class="wrap rv" style="padding-top:6px"><div class="grid how-row">
 <div class="card hw c1"><i><svg class="i"><use href="#i-pen"/></svg></i><h3>Write it</h3><p class="mute">Pick a category and tell us what's on your mind.</p></div>
@@ -61,19 +63,19 @@ dialog#lb .lb-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-
 <div class="card hw c3"><i><svg class="i"><use href="#i-trend"/></svg></i><h3>See it happen</h3><p class="mute">Follow the status and read the council's reply.</p></div></div></section>
 <section id="share" class="wrap rv"><h2>Send a suggestion</h2><p class="mute" style="margin:8px 0 22px">Takes about two minutes.</p>
 <form class="card" id="f" autocomplete="off"><div class="notice hide" id="setup">Preview mode: add your Supabase URL and key in <code>assets/config.js</code> to turn on sending and tracking.</div>
-<div id="formBox"><label class="q">What are you sharing?</label><div class="chips" id="kinds"></div>
+<div id="formBox"><label class="q" id="kl">What are you sharing?</label><div class="chips" id="kinds" role="group" aria-labelledby="kl"></div>
 <label class="q" for="cat">Which category fits best?</label><select id="cat" required></select>
-<label class="q">Title</label><input id="title" maxlength="120" required placeholder="A short summary">
-<label class="q row">Details <small class="mute"><span id="cnt">0</span>/3000</small></label><textarea id="body" maxlength="3000" required placeholder="Tell us what happened, what you'd like to change, and why."></textarea>
+<label class="q" for="title">Title</label><input id="title" maxlength="120" required placeholder="A short summary">
+<label class="q row" for="body">Details <small class="mute"><span id="cnt">0</span>/3000</small></label><textarea id="body" maxlength="3000" required placeholder="Tell us what happened, what you'd like to change, and why."></textarea>
 <input id="hp" class="hide" tabindex="-1">
 <p class="mute" style="margin-top:14px;font-size:.88rem"><svg class="i"><use href="#i-lock"/></svg> Always anonymous — we never ask for your name.</p><div class="quota" id="quota"></div><button class="btn" id="send" style="width:100%">Submit</button>
 <p class="mute" style="font-size:.82rem;margin-top:12px">Not for emergencies or urgent safeguarding — please speak to a teacher or school officer directly.</p></div>
 <div id="done" class="hide" style="text-align:center"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h2>Message sent</h2><p class="mute">Save this private code to track your submission.</p><div class="code" id="ref"></div>
-<label style="display:flex;gap:8px;justify-content:center;align-items:center;font-weight:600;margin:6px 0 16px"><input type="checkbox" id="rem" style="width:18px;height:18px"> Remember this code on this device</label><button class="btn ghost" type="button" id="copy">Copy code</button> <button class="btn" type="button" id="again">Send another</button></div>
+<label style="display:flex;gap:8px;justify-content:center;align-items:center;font-weight:600;margin:6px 0 16px"><input type="checkbox" id="rem" checked style="width:18px;height:18px"> Remember this code on this device</label><button class="btn ghost" type="button" id="copy">Copy code</button> <button class="btn" type="button" id="again">Send another</button></div>
 </form></section>
 
 <section id="track" class="wrap rv"><h2>Track your submission</h2><p class="mute" style="margin:8px 0 22px">Enter the private code you received.</p>
-<div class="card"><form class="row" id="tf" style="flex-wrap:nowrap"><input id="tcode" placeholder="VCI-XXXX-XXXX" style="text-transform:uppercase;font-weight:700"><button class="btn">Check</button></form><div id="tres"></div><div id="mine" class="mine"></div></div></section>
+<div class="card"><div id="mine" class="mine"></div><form class="row" id="tf" style="flex-wrap:nowrap"><input id="tcode" aria-label="Your private code" placeholder="VCI-XXXX-XXXX" style="text-transform:uppercase;font-weight:700"><button class="btn">Check</button></form><div id="tres"></div></div></section>
 
 <section id="updates" class="wrap rv"><h2>You spoke. We acted.</h2><p class="mute" style="margin:8px 0 22px">Approved updates from the Student Council and school.</p><div class="chips" id="ufil" style="margin-bottom:18px"></div><div class="grid" id="ulist"></div></section>
 
@@ -90,9 +92,9 @@ dialog#lb .lb-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-
 <div class="card info"><h3>Confidential concerns</h3><ul><li>We never ask for your name.</li><li>Sensitive items are visible only to specifically authorized staff.</li><li>This is not for emergencies. For urgent safety matters, speak to a teacher, the guidance office or a school officer.</li></ul></div></div>
 <div class="card" style="margin-top:22px"><details><summary>Is anonymous really anonymous?</summary><p>Every message is anonymous: we never ask for your name or contact. To prevent spam, each device may send 3 messages a day using a random code that is not linked to your message. The hosting platform may still keep ordinary technical logs, so we can't promise complete anonymity.</p></details>
 <details><summary>Who can read my message?</summary><p>Only authorized Student Council officers and designated school personnel. Sensitive concerns are limited to specifically authorized staff.</p></details>
-<details><summary>What if I lose my code?</summary><p>Codes can't be recovered because we don't know who sent a message. After sending, tick "Remember this code on this device", or save it somewhere safe.</p></details></div></section>
+<details><summary>What if I lose my code?</summary><p>Codes can't be recovered because we don't know who sent a message. After sending, tick "Remember this code on this device", or save it somewhere safe.</p></details></div></section></main>
 <footer class="wrap mute" style="padding:30px 20px 40px;font-size:.85rem"><span data-b="foot"></span></footer>
-<div class="burstBox" id="burstBox"></div><dialog id="lb" aria-label="Image preview"><button class="lb-x" type="button" aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lb-st"><img id="lbi" alt=""></div></dialog><div class="tabbar"><a href="#share"><b><svg class="i"><use href="#i-pen"/></svg></b>Share</a><a href="#track"><b><svg class="i"><use href="#i-search"/></svg></b>Track</a><a href="#updates"><b><svg class="i"><use href="#i-megaphone"/></svg></b>Updates</a><a href="#faq"><b><svg class="i"><use href="#i-shield"/></svg></b>Process</a></div>
+<div class="burstBox" id="burstBox"></div><dialog id="lb" aria-label="Image preview"><button class="lb-x" type="button" aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lb-st"><img id="lbi" alt=""></div></dialog><div class="tabbar" role="navigation" aria-label="Quick navigation"><a href="#share"><b><svg class="i"><use href="#i-pen"/></svg></b>Share</a><a href="#track"><b><svg class="i"><use href="#i-search"/></svg></b>Track</a><a href="#updates"><b><svg class="i"><use href="#i-megaphone"/></svg></b>Updates</a><a href="#faq"><b><svg class="i"><use href="#i-shield"/></svg></b>Process</a></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script>
 <script>
 let sb;try{sb=supabase.createClient(CFG.url,CFG.key)}catch(e){}
@@ -101,8 +103,8 @@ BRAND.load(sb);
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KINDS=['Suggestion','Concern','Feedback'],CATS=['Academics','School Facilities','Canteen','Student Services','School Events','Student Council','Other Concerns'],ST=['Received','Under Review','In Progress','Resolved'];
 let kind=KINDS[0],last;const codes=()=>{try{return JSON.parse(localStorage.vciCodes||'[]')}catch(e){return[]}};const EM={Suggestion:'',Concern:'',Feedback:''},CE={};
-function chips(){$('kinds').innerHTML=KINDS.map(x=>`<span class="chip ${kind==x?'on':''}" data-v="${x}">${x}</span>`).join('')}
-$('kinds').onclick=e=>{if(e.target.dataset.v){kind=e.target.dataset.v;chips()}};chips();
+function chips(){$('kinds').innerHTML=KINDS.map(x=>`<button type="button" class="chip ${kind==x?'on':''}" data-v="${x}" aria-pressed="${kind==x}">${x}</button>`).join('')}
+$('kinds').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;kind=b.dataset.v;$('kinds').querySelectorAll('[data-v]').forEach(x=>{const on=x.dataset.v==kind;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})};chips();
 $('cat').innerHTML='<option value="" disabled selected>Choose a category…</option>'+CATS.map(c=>`<option value="${c}">${c}</option>`).join('');
 $('body').oninput=()=>$('cnt').textContent=$('body').value.length;
 const LIM=3,day=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Manila'}),dev=localStorage.vciDev||(localStorage.vciDev=crypto.randomUUID());
@@ -137,27 +139,43 @@ later(()=>n.style.zIndex=2,900);later(thump,1460);later(finish,2200)}
 function typeCode(c){const el=$('ref'),ch='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let n=0;const t=setInterval(()=>{n++;el.textContent=c.split('').map((x,i)=>x=='-'||i<n/2?x:ch[Math.random()*ch.length|0]).join('');if(n>=c.length*2){clearInterval(t);el.textContent=c}},40)}
 const tabs=[...document.querySelectorAll('.tabbar a')],spy=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))),{rootMargin:'-35% 0px -55% 0px'});['share','track','updates','faq'].forEach(i=>spy.observe($(i)));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)};
+const toast=m=>{const l=$('live');if(l){l.textContent='';setTimeout(()=>{l.textContent=m},40)}const t=document.createElement('div');t.className='toast';t.setAttribute('aria-hidden','true');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)};
 $('f').onsubmit=async e=>{e.preventDefault();if($('hp').value||used()>=LIM)return;const b=$('send');b.disabled=true;b.innerHTML='<span class="sp"></span> Sending…';
 const {data,error}=await sb.rpc('submit_suggestion',{p_kind:kind,p_category:$('cat').value,p_title:$('title').value.trim(),p_body:$('body').value.trim(),p_device:dev});
 b.textContent='Submit';if(error){if(/limit/.test(error.message))setUsed(LIM);quota();return toast(error.message=='setup'?'Not connected to Supabase yet — see assets/config.js':/limit/.test(error.message)?"You've reached today's limit of 3 messages.":'Could not send. Please check your entries and try again.')}
-last={c:data,t:$('title').value.trim()};$('rem').checked=false;setUsed(used()+1);quota();
+last={c:data,t:$('title').value.trim()};$('rem').checked=true;saveCode();setUsed(used()+1);quota();
 const note={k:kind,t:last.t,b:$('body').value.trim()};
 mailIn(note,$('formBox'),()=>{$('formBox').classList.add('hide');$('done').classList.remove('hide');$('done').classList.add('pop');typeCode(data);$('done').scrollIntoView({behavior:'smooth',block:'center'});$('f').reset();$('cnt').textContent='0';setTimeout(burst,180)})};
-function myCodes(){const l=codes();$('mine').innerHTML=l.length?'<p class="mute" style="font-size:.82rem;margin:18px 0 8px">Saved on this device</p><div class="chips">'+l.map(x=>`<span class="chip" data-c="${esc(x.c)}" title="${esc(x.t)}">${esc(x.c)}</span>`).join('')+'</div>':''}
-$('rem').onchange=()=>{let l=codes().filter(x=>x.c!=last.c);if($('rem').checked)l.unshift(last);localStorage.vciCodes=JSON.stringify(l.slice(0,8));myCodes()};
-$('mine').onclick=e=>{if(e.target.dataset.c){$('tcode').value=e.target.dataset.c;$('tf').requestSubmit();$('tcode').scrollIntoView({block:'center',behavior:'smooth'})}};myCodes();
+const ago=d=>{const t=(Date.now()-new Date(d))/1e3;return t<60?'just now':t<3600?Math.floor(t/60)+'m ago':t<86400?Math.floor(t/3600)+'h ago':t<604800?Math.floor(t/86400)+'d ago':new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const seenGet=()=>{try{return JSON.parse(localStorage.vciSeen||'{}')}catch(e){return{}}},seenSet=m=>{try{localStorage.vciSeen=JSON.stringify(m)}catch(e){}},staffN=d=>((d&&d.messages)||[]).filter(x=>x.from=='staff').length;
+function markSeen(c,d){if(!codes().some(x=>x.c==c))return;const m=seenGet();m[c]={n:staffN(d),s:d.status,r:d.response||''};seenSet(m)}
+const flag=(c,d)=>{const sn=seenGet()[c]||{n:0,s:'Received',r:''};if(staffN(d)>sn.n||(d.response&&d.response!==sn.r))return'reply';return d.status!==sn.s?'status':''};
+let MINE={},toldNew=false;
+function setNotif(n){window.TPFX=()=>n?'('+n+') ':'';BRAND.title();document.querySelectorAll('a[href="#track"]').forEach(a=>a.classList.toggle('dotn',n>0))}
+function drawMine(){const l=codes(),box=$('mine');if(!l.length){box.innerHTML='';return setNotif(0)}let n=0;
+box.innerHTML='<div class="mh"><h4 class="sub" style="margin:0">Your submissions on this device</h4><small class="mute">Only visible here</small></div><div class="ml">'+l.map(x=>{const d=MINE[x.c],f=d?flag(x.c,d):'';if(f)n++;
+const st=d?`<span class="badge ${esc(d.status).replace(/ /g,'')}">${esc(d.status)}</span>`:(MINE[x.c]===null?'<span class="badge">Not found</span>':'');
+const meta=d?'Updated '+ago(d.updated_at||d.created_at):(READY&&MINE[x.c]!==null?'Checking…':'');
+return `<div class="mw"><button type="button" class="mc ${f?'new':''}" data-c="${esc(x.c)}"><span class="mt"><b>${esc((d&&d.title)||x.t||'Untitled')}</b>${st}</span><span class="ms"><code>${esc(x.c)}</code>${meta?' · '+meta:''}${f?`<span class="np">${f=='reply'?'New reply':'Status updated'}</span>`:''}</span></button><button type="button" class="mx" data-rm="${esc(x.c)}" aria-label="Forget ${esc(x.c)} on this device"><svg class="i"><use href="#i-x"/></svg></button></div>`}).join('')+'</div>';setNotif(n)}
+async function refreshMine(){const l=codes();if(!l.length||!READY)return;
+await Promise.all(l.map(async x=>{try{const {data,error}=await sb.rpc('track_thread',{p_ref:x.c});if(!error)MINE[x.c]=data||null}catch(e){}}));
+drawMine();if(!toldNew){const n=l.filter(x=>MINE[x.c]&&flag(x.c,MINE[x.c])).length;if(n){toldNew=true;toast(n==1?'You have a new update on one of your messages':'You have new updates on '+n+' of your messages')}}}
+function saveCode(){let l=codes().filter(x=>x.c!=last.c);if($('rem').checked){l.unshift(last);const m=seenGet();if(!m[last.c]){m[last.c]={n:0,s:'Received',r:''};seenSet(m)}}try{localStorage.vciCodes=JSON.stringify(l.slice(0,8))}catch(e){}drawMine();refreshMine()}
+$('rem').onchange=saveCode;
+function openCode(c){$('tcode').value=c;track(c).then(()=>$('tres').scrollIntoView({behavior:'smooth',block:'start'}))}
+$('mine').onclick=e=>{const x=e.target.closest('[data-rm]');if(x){const c=x.dataset.rm;try{localStorage.vciCodes=JSON.stringify(codes().filter(y=>y.c!=c))}catch(e){}const m=seenGet();delete m[c];seenSet(m);delete MINE[c];return drawMine()}const b=e.target.closest('[data-c]');if(b)openCode(b.dataset.c)};
+drawMine();refreshMine();setInterval(()=>{if(!document.hidden)refreshMine()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMine()});
 quota();if(!READY)$('setup').classList.remove('hide');
 $('copy').onclick=()=>{navigator.clipboard.writeText($('ref').textContent);const c=$('copy');c.textContent='Copied';setTimeout(()=>c.textContent='Copy code',1800)};
 $('again').onclick=()=>{$('done').classList.add('hide');$('done').classList.remove('pop');$('formBox').classList.remove('hide')};
-let tcur='',tmr;const IMG=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/,ft=d=>new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+let tcur='',tmr;const IMG={test:s=>MEDIA.ok(s)},ft=d=>new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 async function track(code,quiet){const r=$('tres');if(!quiet)r.innerHTML='<p class="mute" style="margin-top:14px">Looking…</p>';
 const {data:s,error}=await sb.rpc('track_thread',{p_ref:code});if(error||!s){clearInterval(tmr);return r.innerHTML=`<p style="margin-top:16px">${error&&error.message=='setup'?'Not connected to Supabase yet.':'No submission found for that code. Double-check and try again.'}</p>`}
-tcur=code;const i=ST.indexOf(s.status),typed=($('rbody')||{}).value||'',ms=s.messages||[];
+tcur=code;markSeen(code,s);if(codes().some(x=>x.c==code)){MINE[code]=s;drawMine()}const i=ST.indexOf(s.status),typed=($('rbody')||{}).value||'',ms=s.messages||[];
 r.innerHTML=`<div style="margin-top:20px" class="row"><h3>${esc(s.title)}</h3><span class="badge ${s.status}">${s.status}</span></div><p class="mute">${esc(s.kind)} · ${esc(s.category)} · sent ${new Date(s.created_at).toLocaleDateString()}${s.updated_at?' · last update '+new Date(s.updated_at).toLocaleDateString():''}</p>`+
 (s.status=='Declined'?`<div class="why"><b>Why this was declined</b><p>${esc(s.decline_reason||'No reason was recorded.')}</p></div>`:`<div class="steps">${ST.map((x,k)=>`<div class="${k<=i?'done':''}" style="--i:${k}">${x}</div>`).join('')}</div>`)+
 (s.response?`<div class="card note"><b>Official reply</b><p>${esc(s.response)}</p></div>`:'')+
-`<h4 class="sub">Conversation</h4><div class="chat" id="chat">${ms.length?ms.map(m=>`<div class="b ${m.from=='student'?'me':''}"><span>${m.from=='staff'?'Student Council':'You'} · ${ft(m.at)}</span>${m.body?`<p>${esc(m.body)}</p>`:''}${m.image&&IMG.test(m.image)?`<img src="${m.image}" alt="Photo from the council" data-lb="1" tabindex="0" role="button" aria-label="View photo larger">`:''}</div>`).join(''):'<p class="mute" style="font-size:.9rem">No messages yet. The council may post updates or photo proof here.</p>'}</div>`+
+`<h4 class="sub">Conversation</h4><div class="chat" id="chat">${ms.length?ms.map(m=>`<div class="b ${m.from=='student'?'me':''}"><span>${m.from=='staff'?'Student Council':'You'} · ${ft(m.at)}</span>${m.body?`<p>${esc(m.body)}</p>`:''}${m.image&&IMG.test(m.image)?`<img src="${m.image}" alt="Photo from the council" loading="lazy" decoding="async" data-lb="1" tabindex="0" role="button" aria-label="View photo larger">`:''}</div>`).join(''):'<p class="mute" style="font-size:.9rem">No messages yet. The council may post updates or photo proof here.</p>'}</div>`+
 (s.replies_open?`<form id="rf" class="rf"><textarea id="rbody" maxlength="1000" required placeholder="Write a reply to the council…"></textarea><button class="btn" id="rsend">Send</button></form>`:`<p class="mute" style="font-size:.85rem;margin-top:12px">Replies are off for this message. The council can turn them on if they need more details from you.</p>`)+
 `<details class="tl"><summary class="sub" style="cursor:pointer">Progress history</summary><ul style="padding:0">${(s.events||[]).map(e=>`<li><b>${e.detail=='Received'?'Received':'Status changed to '+esc(e.detail)}</b> · ${ft(e.at)}</li>`).join('')}</ul></details>`;
 if($('rbody'))$('rbody').value=typed;const c=$('chat');c.scrollTop=c.scrollHeight;clearInterval(tmr);tmr=setInterval(()=>{if(!document.hidden&&!(($('rbody')||{}).value))track(tcur,true)},30000)}
@@ -185,10 +203,18 @@ lb.addEventListener('close',()=>document.documentElement.classList.remove('lb-op
 const kopen=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.lb){e.preventDefault();openLb(e.target)}};
 $('tres').addEventListener('keydown',kopen);$('ulist').addEventListener('keydown',kopen);
 let UP=[],UCAT='';
-function drawUp(){const cats=[...new Set(UP.map(u=>u.category).filter(Boolean))];$('ufil').innerHTML=cats.length?['All',...cats].map(c=>`<span class="chip ${(UCAT||'All')==c?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join(''):'';
+function drawUp(){const cats=[...new Set(UP.map(u=>u.category).filter(Boolean))];$('ufil').innerHTML=cats.length?['All',...cats].map(c=>`<button type="button" class="chip ${(UCAT||'All')==c?'on':''}" data-c="${esc(c)}" aria-pressed="${(UCAT||'All')==c}">${esc(c)}</button>`).join(''):'';
 const l=UP.filter(u=>!UCAT||u.category==UCAT).sort((a,b)=>(!!b.pinned-!!a.pinned)||(new Date(b.action_date||b.created_at)-new Date(a.action_date||a.created_at)));
-$('ulist').innerHTML=l.length?l.map(u=>`<article class="card up">${u.image&&IMG.test(u.image)?`<img class="cv" src="${u.image}" alt="" data-lb="1" tabindex="0" role="button" aria-label="View image larger">`:''}<div class="ubody"><div class="meta">${u.pinned?'<span class="badge">Pinned</span>':''}${u.category?`<span class="badge">${esc(u.category)}</span>`:''}<span class="badge ${(u.outcome||'Implemented').replace(/ /g,'')}">${esc(u.outcome||'Implemented')}</span></div><h3>${esc(u.title)}</h3><p class="mute clamp">${esc(u.body)}</p>${u.body.length>170?'<button class="more" data-more="1">Read more</button>':''}<small class="mute">${new Date(u.action_date||u.created_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}</small></div></article>`).join(''):'<p class="mute">No updates yet. They will appear here as ideas become action.</p>'}
-$('ufil').onclick=e=>{if(e.target.dataset.c){UCAT=e.target.dataset.c=='All'?'':e.target.dataset.c;drawUp()}};
+$('ulist').innerHTML=l.length?l.map(u=>`<article class="card up">${u.image&&IMG.test(u.image)?`<img class="cv" src="${u.image}" alt="" loading="lazy" decoding="async" data-lb="1" tabindex="0" role="button" aria-label="View image larger">`:''}<div class="ubody"><div class="meta">${u.pinned?'<span class="badge">Pinned</span>':''}${u.category?`<span class="badge">${esc(u.category)}</span>`:''}<span class="badge ${(u.outcome||'Implemented').replace(/ /g,'')}">${esc(u.outcome||'Implemented')}</span></div><h3>${esc(u.title)}</h3><p class="mute clamp">${esc(u.body)}</p>${u.body.length>170?'<button class="more" data-more="1">Read more</button>':''}<small class="mute">${new Date(u.action_date||u.created_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}</small></div></article>`).join(''):'<p class="mute">No updates yet. They will appear here as ideas become action.</p>'}
+$('ufil').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const v=b.dataset.c;UCAT=v=='All'?'':v;drawUp();const n=[...$('ufil').children].find(x=>x.dataset.c===v);if(n)n.focus()};
 $('ulist').onclick=e=>{if(e.target.dataset.lb)openLb(e.target);if(e.target.dataset.more){const p=e.target.previousElementSibling;p.classList.toggle('clamp');e.target.textContent=p.classList.contains('clamp')?'Read more':'Show less'}};
+
+function countUp(el){const to=+el.dataset.n;if(reduce()||to<2){el.textContent=to;return}const t0=performance.now(),d=900;el.textContent=0;const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+async function loadStats(){try{const {data,error}=await sb.rpc('public_stats');if(error||!data||!(+data.total>0))return;
+const t=+data.total,r=+data.resolved||0,mo=+data.month||0,pct=Math.round(r/t*100),avg=data.avg_days;
+$('fcA').innerHTML=`<div class="sx"><b class="sn" data-n="${t}">${t}</b><span>${t==1?'message':'messages'} received</span></div><span class="badge">${mo} this month</span>`;
+$('fcB').innerHTML=`<div class="sx"><b class="sn" data-n="${r}">${r}</b><span>resolved</span></div><span class="badge Resolved">${avg!=null&&r>0?'Avg '+avg+' days to resolve':pct+'% resolution rate'}</span>`;
+document.querySelectorAll('.sn').forEach(countUp)}catch(e){}}
+loadStats();
 (async()=>{const {data}=await sb.from('updates').select('*').eq('published',true).order('created_at',{ascending:false}).limit(12);UP=data||[];drawUp()})();
 </script></body></html>
