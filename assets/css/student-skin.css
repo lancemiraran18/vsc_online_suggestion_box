@@ -1,0 +1,565 @@
+/* ============================================================
+   Student skin
+   Notebook + sticky-note look. Remove its <link> in index.html to return to the plain look.
+   ============================================================ */
+
+/* Student skin: ruled notebook + sticky notes. Remove the <link> to this file in index.html to go back to the old look. */
+body.stu {
+  --ink: #151a3d;
+  --mute: #545b86;
+  --bg: #f3f7ff;
+  --card: #fff;
+  --line: #c9d6f5;
+  --pri: #2a3dff;
+  --btn: #2a3dff;
+  --edge: #151a3d;
+  --rule: #dde7ff;
+  --y: #ffe45e;
+  --p: #ffb3d1;
+  --m: #a6efc5;
+  --s: #a8d4ff;
+  --sh: none;
+  --r: 16px;
+  font-family: Figtree,system-ui,sans-serif;
+  font-weight: 500;
+}
+
+:root[data-theme=dark] body.stu {
+  --ink: #f1f3ff;
+  --mute: #a9afdc;
+  --bg: #0e1230;
+  --card: #181d45;
+  --line: #2d3470;
+  --pri: #9aa8ff;
+  --btn: #4558ff;
+  --edge: #aeb8ff;
+  --rule: #161b45;
+}
+
+body.stu {
+  background: repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px) var(--bg);
+}
+
+body.stu:before {
+  content: "";
+  position: fixed;
+  inset: 0 auto 0 clamp(8px,3.5vw,52px);
+  width: 2px;
+  height: auto;
+  background: #ff7a9a99;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  animation: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.stu .rv {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.stu h1,
+body.stu h2,
+body.stu h3,
+body.stu h4,
+body.stu .fs h4,
+body.stu .logo,
+body.stu .sx b {
+  font-family: "Bricolage Grotesque",Figtree,system-ui,sans-serif;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+body.stu h1 {
+  font-size: clamp(3rem,8.4vw,5.8rem);
+  line-height: .94;
+  letter-spacing: -.045em;
+}
+
+body.stu h1 em {
+  font-style: normal;
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+body.stu h2 {
+  font-size: clamp(2rem,5vw,3.1rem);
+  line-height: 1;
+}
+
+/* nav */
+body.stu nav {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 2px solid var(--edge);
+}
+
+body.stu .logo i {
+  background: var(--y);
+  color: #151a3d;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  transform: rotate(-6deg);
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+body.stu .logo i.has {
+  background: #fff;
+}
+
+body.stu nav a {
+  font-weight: 700;
+  background: linear-gradient(var(--y),var(--y)) 0 100%/0 .5em no-repeat;
+  transition: background-size .2s;
+  color: var(--ink);
+}
+
+body.stu nav a:hover {
+  background-size: 100% .5em;
+  color: #151a3d;
+}
+
+body.stu .tg {
+  border: 2px solid var(--edge);
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+/* buttons, fields */
+body.stu .btn {
+  background: var(--btn);
+  color: #fff;
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--edge);
+  font-weight: 800;
+  filter: none;
+  transition: transform .12s,box-shadow .12s;
+}
+
+body.stu .btn:hover {
+  background: var(--btn);
+  transform: translate(-1px,-1px);
+  box-shadow: 5px 5px 0 var(--edge);
+  filter: none;
+}
+
+body.stu .btn:active {
+  transform: translate(3px,3px);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+
+body.stu .btn.ghost {
+  background: var(--card);
+  color: var(--ink);
+}
+
+body.stu input,
+body.stu select,
+body.stu textarea {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+body.stu input:focus,
+body.stu select:focus,
+body.stu textarea:focus {
+  border-color: var(--pri);
+  box-shadow: 4px 4px 0 var(--pri);
+}
+
+body.stu .chip {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 99px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+body.stu .chip.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--edge);
+  box-shadow: none;
+  transform: translate(2px,2px);
+}
+
+body.stu #kinds .chip[data-v=Suggestion].on {
+  background: var(--y);
+  color: #151a3d;
+}
+
+body.stu #kinds .chip[data-v=Concern].on {
+  background: var(--p);
+  color: #151a3d;
+}
+
+body.stu #kinds .chip[data-v=Feedback].on {
+  background: var(--m);
+  color: #151a3d;
+}
+
+body.stu .badge {
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  font-weight: 800;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+/* hero: three taped sticky notes that drop in once */
+body.stu .hero .badge {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--edge);
+  transform: rotate(-1.5deg);
+}
+
+body.stu .hl:after {
+  content: "psst... nobody sees your name";
+  display: block;
+  margin-top: 22px;
+  font: 700 1.7rem Caveat,"Segoe Print",cursive;
+  color: var(--pri);
+  transform: rotate(-2deg);
+}
+
+body.stu .fc {
+  --rot: -4deg;
+  background: var(--y);
+  color: #151a3d;
+  border: 0;
+  border-radius: 3px 3px 20px 3px;
+  box-shadow: 0 16px 18px -12px #0008;
+  padding: 26px 22px 20px;
+  animation: drop .7s cubic-bezier(.2,1.3,.4,1) both;
+  transform: rotate(var(--rot));
+}
+
+body.stu .fc.b {
+  --rot: 3deg;
+  background: var(--p);
+  animation-delay: .14s;
+}
+
+body.stu .fc.c {
+  --rot: -2deg;
+  background: var(--m);
+  animation-delay: .28s;
+  font-weight: 800;
+}
+
+body.stu .fc:before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 86px;
+  height: 24px;
+  margin-left: -43px;
+  background: #fffc;
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 3px #0003;
+}
+
+body.stu .fc .sx span,
+body.stu .fc .badge {
+  color: #151a3d;
+}
+
+body.stu .fc .badge {
+  border-color: #151a3d;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-70px) rotate(calc(var(--rot) * 3));
+  }
+}
+
+/* how it works: index cards */
+body.stu .hw {
+  background: var(--s);
+  color: #151a3d;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 14px 16px -12px #0007;
+  transform: rotate(-1.4deg);
+}
+
+body.stu .hw.c2 {
+  background: var(--y);
+  transform: rotate(1.2deg);
+}
+
+body.stu .hw.c3 {
+  background: var(--m);
+  transform: rotate(-.8deg);
+}
+
+body.stu .hw .mute {
+  color: #3a4170;
+}
+
+body.stu .hw i {
+  background: #fff;
+  color: #151a3d;
+  border: 2px solid #151a3d;
+  border-radius: 50%;
+}
+
+/* cards: the form is a notebook page, the rest are paper slips */
+body.stu .card {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--edge);
+}
+
+body.stu #f {
+  position: relative;
+  padding-top: 46px;
+  border-radius: 8px 8px 18px 18px;
+}
+
+body.stu #f:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 30px;
+  background: radial-gradient(circle at 14px 16px,var(--bg) 6px,var(--edge) 6px 8px,transparent 8.5px) 0 0/30px 30px repeat-x;
+}
+
+body.stu .info {
+  box-shadow: none;
+  border: 0;
+  border-radius: 4px;
+  color: #151a3d;
+  background: var(--y);
+  transform: rotate(-.8deg);
+}
+
+body.stu .info:nth-child(2) {
+  background: var(--p);
+  transform: rotate(.9deg);
+}
+
+body.stu .info:nth-child(3) {
+  background: var(--s);
+  transform: rotate(-.5deg);
+}
+
+body.stu .info:nth-child(4) {
+  background: var(--m);
+  transform: rotate(.7deg);
+}
+
+body.stu .info li,
+body.stu .info ul {
+  color: #2a3060;
+}
+
+body.stu .fs {
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+body.stu .fs b {
+  background: var(--y);
+  color: #151a3d;
+  border: 2px solid var(--edge);
+}
+
+/* claim ticket for the private code */
+body.stu .code {
+  background: var(--y);
+  color: #151a3d;
+  border: 3px dashed #151a3d;
+  border-radius: 10px;
+  font-family: "Bricolage Grotesque",Figtree,sans-serif;
+  font-weight: 800;
+  padding: 16px;
+  transform: rotate(-1.5deg);
+}
+
+/* updates: polaroids */
+body.stu .up {
+  background: #fff;
+  color: #151a3d;
+  border: 0;
+  border-radius: 3px;
+  padding: 10px 10px 4px;
+  box-shadow: 0 14px 18px -12px #0008;
+  transform: rotate(-1deg);
+}
+
+body.stu .up:nth-child(2n) {
+  transform: rotate(1.2deg);
+}
+
+body.stu .up:nth-child(3n) {
+  transform: rotate(-.4deg);
+}
+
+body.stu .up .cv {
+  border-radius: 2px;
+}
+
+body.stu .up .mute,
+body.stu .up small {
+  color: #545b86;
+}
+
+body.stu .up h3 {
+  color: #151a3d;
+}
+
+/* conversation + saved submissions */
+body.stu .chat .b {
+  border: 2px solid var(--edge);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+body.stu .chat .b.me {
+  background: var(--btn);
+  color: #fff;
+  border-color: var(--edge);
+}
+
+body.stu .mc {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  box-shadow: 3px 3px 0 var(--edge);
+  color: var(--ink);
+}
+
+body.stu .mc.new {
+  background: var(--y);
+  color: #151a3d;
+}
+
+body.stu .mc.new .ms {
+  color: #151a3d;
+}
+
+body.stu .np {
+  background: var(--edge);
+  color: var(--bg);
+}
+
+body.stu .mx {
+  border: 2px solid var(--edge);
+  background: var(--card);
+}
+
+/* phone tab bar */
+body.stu .tabbar {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--edge);
+}
+
+body.stu .tabbar a.on {
+  background: var(--y);
+  color: #151a3d;
+}
+
+@media (max-width:720px) {
+  body.stu .fc {
+    padding: 20px 14px 12px;
+  }
+  body.stu .fc:before {
+    width: 60px;
+    margin-left: -30px;
+    height: 18px;
+    top: -9px;
+  }
+  body.stu .hl:after {
+    font-size: 1.45rem;
+  }
+}
+
+/* ===== dark-mode readability fix ===== */
+body.stu .card.hw.c1 {
+  background: var(--s);
+}
+
+body.stu .card.hw h3,
+body.stu .card.hw h4 {
+  color: #151a3d;
+}
+
+body.stu .card.hw p,
+body.stu .card.hw small,
+body.stu .card.hw .mute {
+  color: #2f3665;
+}
+
+body.stu .card.info h3,
+body.stu .card.info h4 {
+  color: #151a3d;
+}
+
+body.stu .card.info p,
+body.stu .card.info small,
+body.stu .card.info .mute,
+body.stu .card.info li {
+  color: #2a3060;
+}
+
+body.stu .fc :is(b,span,p,small,div) {
+  color: #151a3d;
+}
+
+body.stu .fc .badge {
+  background: rgba(255,255,255,.7) !important;
+  color: #151a3d !important;
+  border-color: #151a3d !important;
+}
+
+body.stu .code,
+body.stu .code * {
+  color: #151a3d;
+}
+
+body.stu .up :is(h3,h4,p,div,time) {
+  color: #151a3d;
+}
+
+body.stu .up .mute,
+body.stu .up small {
+  color: #545b86;
+}
+
+body.stu .up .badge {
+  background: #fff4b8 !important;
+  color: #151a3d !important;
+  border-color: #151a3d !important;
+}
+
+body.stu .mc.new,
+body.stu .mc.new :is(b,span,code) {
+  color: #151a3d;
+}
+
+body.stu .mc.new .badge {
+  color: #151a3d !important;
+  border-color: #151a3d !important;
+  background: rgba(255,255,255,.6) !important;
+}

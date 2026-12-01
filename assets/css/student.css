@@ -1,0 +1,362 @@
+/* ============================================================
+   Student page styles
+   Page-specific styles for index.html: the drop-in animation, hero, form, tracker and updates.
+   ============================================================ */
+
+/* ---------- Message drops into the suggestion box ---------- */
+@keyframes dpIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dpOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dpRise {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(.94);
+  }
+}
+
+@keyframes dpDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+#formBox.fold {
+  transition: transform .42s cubic-bezier(.5,0,.2,1),opacity .36s ease,filter .36s ease;
+  transform: scale(.9) translateY(10px);
+  opacity: 0;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.dp {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.dp-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(9,14,38,.6);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: dpIn .3s ease both;
+}
+
+.dp-stage {
+  position: absolute;
+  left: 50%;
+  top: clamp(200px,56%,calc(100% - 170px));
+  width: 200px;
+  height: 140px;
+  margin-left: -100px;
+  transform-origin: 50% 100%;
+}
+
+.dp-shadow {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -16px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 70%);
+  animation: dpRise .55s cubic-bezier(.2,.9,.25,1.1) both;
+}
+
+.dp-top {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 0;
+  height: 22px;
+  border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(180deg,#8ea6ff,#5373ea);
+  z-index: 1;
+  animation: dpRise .55s cubic-bezier(.2,.9,.25,1.1) both;
+}
+
+.dp-slot {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 4px;
+  height: 11px;
+  border-radius: 99px;
+  background: #070b27;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.7),0 0 0 2px #e9b44c;
+}
+
+.dp-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  bottom: 0;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg,#3059e6,#1b35a0);
+  z-index: 3;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.18);
+  animation: dpRise .55s cubic-bezier(.2,.9,.25,1.1) both;
+}
+
+.dp-front::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  background: linear-gradient(rgba(5,9,40,.55),transparent);
+}
+
+.dp-front span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30px;
+  text-align: center;
+  font: italic 600 15px/1 Fraunces,Georgia,serif;
+  color: #fff;
+  opacity: .92;
+}
+
+.dp-note {
+  position: absolute;
+  left: 50%;
+  top: -164px;
+  width: 232px;
+  height: 148px;
+  margin-left: -116px;
+  z-index: 5;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  overflow: hidden;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  background: #fffdf8;
+  color: #1b2250;
+  border-radius: 14px;
+  border-top: 4px solid #e9b44c;
+  box-shadow: 0 22px 50px rgba(5,10,40,.45);
+  text-align: left;
+}
+
+.dp-note small {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #e7ecff;
+  color: #2547c4;
+  font: 700 11px/1'Plus Jakarta Sans',system-ui,sans-serif;
+}
+
+.dp-note b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 600 16px/1.22 Fraunces,Georgia,serif;
+  color: #1b2250;
+}
+
+.dp-note p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 6px 0 0;
+  font: 500 12px/1.45'Plus Jakarta Sans',system-ui,sans-serif;
+  color: #4b5280;
+}
+
+.dp-ck {
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  z-index: 4;
+  transform: scale(0);
+}
+
+.dp-ck circle {
+  fill: #14a38b;
+  stroke: none;
+}
+
+.dp-ck path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+}
+
+.dp.ok .dp-ck path {
+  animation: dpDraw .4s .14s ease forwards;
+}
+
+.dp.out {
+  pointer-events: none;
+}
+
+.dp.out .dp-scrim {
+  animation: dpOut .3s ease forwards;
+}
+
+.dp.out .dp-stage {
+  animation: dpOut .26s ease forwards;
+}
+
+/* ---------- Image viewer (centered, responsive) ---------- */
+html.lb-open {
+  overflow: hidden;
+}
+
+img[data-lb] {
+  cursor: zoom-in;
+}
+
+img[data-lb]:focus-visible {
+  outline: 3px solid #2547c4;
+  outline-offset: 3px;
+}
+
+dialog#lb {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  outline: 0;
+  color: #fff;
+}
+
+dialog#lb[open] {
+  display: block;
+}
+
+dialog#lb::backdrop {
+  background: rgba(7,11,30,.84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: dpIn .28s ease both;
+}
+
+dialog#lb.closing::backdrop {
+  animation: dpOut .24s ease forwards;
+}
+
+dialog#lb .lb-st {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --lbp: calc(max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px)) + 62px);
+  padding: var(--lbp) max(16px,env(safe-area-inset-right,0px)) var(--lbp) max(16px,env(safe-area-inset-left,0px));
+}
+
+@media (max-height:520px) {
+  dialog#lb .lb-st {
+    --lbp: max(16px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+  }
+}
+
+dialog#lb #lbi {
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #0d1230;
+  box-shadow: 0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+dialog#lb .lb-x {
+  position: absolute;
+  top: max(12px,env(safe-area-inset-top));
+  right: max(12px,env(safe-area-inset-right));
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background .2s,transform .2s;
+}
+
+dialog#lb .lb-x:hover {
+  background: rgba(255,255,255,.28);
+}
+
+dialog#lb .lb-x:active {
+  transform: scale(.92);
+}
+
+dialog#lb .lb-x:focus-visible {
+  outline: 3px solid #e9b44c;
+  outline-offset: 3px;
+}
+
+dialog#lb .lb-x svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .dp *,
+  dialog#lb::backdrop {
+    animation: none !important;
+  }
+}

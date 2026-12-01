@@ -1,0 +1,487 @@
+/* ============================================================
+   Staff skin
+   Notebook + sticky-note look for the staff desk. Remove its <link> to return to the plain look.
+   ============================================================ */
+
+/* Staff skin: same notebook + sticky-note style as the student page. Delete the <link> to this file in staff-9x4k/index.html to go back. */
+body.adm {
+  --ink: #151a3d;
+  --mute: #545b86;
+  --bg: #f3f7ff;
+  --card: #fff;
+  --line: #c9d6f5;
+  --pri: #2a3dff;
+  --btn: #2a3dff;
+  --edge: #151a3d;
+  --rule: #dde7ff;
+  --y: #ffe45e;
+  --p: #ffb3d1;
+  --m: #a6efc5;
+  --s: #a8d4ff;
+  --sh: none;
+  font-family: Figtree,system-ui,sans-serif;
+  font-weight: 500;
+  background: var(--bg);
+}
+
+:root[data-theme=dark] body.adm {
+  --ink: #f1f3ff;
+  --mute: #a9afdc;
+  --bg: #0e1230;
+  --card: #181d45;
+  --line: #2d3470;
+  --pri: #9aa8ff;
+  --btn: #4558ff;
+  --edge: #aeb8ff;
+  --rule: #161b45;
+}
+
+body.adm h1,
+body.adm h2,
+body.adm h3,
+body.adm .logo,
+body.adm .kpi b {
+  font-family: "Bricolage Grotesque",Figtree,system-ui,sans-serif;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+body.adm .top h1 {
+  font-size: clamp(1.7rem,4vw,2.5rem);
+  line-height: 1;
+}
+
+/* shared controls */
+body.adm .btn {
+  background: var(--btn);
+  color: #fff;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--edge);
+  font-weight: 800;
+  filter: none;
+  transition: transform .12s,box-shadow .12s;
+}
+
+body.adm .btn:hover {
+  background: var(--btn);
+  transform: translate(-1px,-1px);
+  box-shadow: 4px 4px 0 var(--edge);
+  filter: none;
+}
+
+body.adm .btn:active {
+  transform: translate(2px,2px);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+
+body.adm .btn.ghost {
+  background: var(--card);
+  color: var(--ink);
+}
+
+body.adm .btn.danger:not(.ghost) {
+  background: #e5484d;
+  color: #fff;
+}
+
+body.adm input,
+body.adm select,
+body.adm textarea {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+body.adm input:focus,
+body.adm select:focus,
+body.adm textarea:focus {
+  border-color: var(--pri);
+  box-shadow: 3px 3px 0 var(--pri);
+}
+
+body.adm .chip,
+body.adm .pills button {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 99px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+body.adm .chip.on,
+body.adm .pills button.on {
+  background: var(--y);
+  color: #151a3d;
+  box-shadow: none;
+  transform: translate(2px,2px);
+}
+
+body.adm .badge {
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  font-weight: 800;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+body.adm .ib {
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+body.adm .ib:hover {
+  background: var(--y);
+  color: #151a3d;
+  border-color: var(--edge);
+}
+
+body.adm .live {
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+body.adm .card {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--edge);
+}
+
+/* login: a taped note on ruled paper */
+body.adm .lg {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+  background: repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px) var(--bg);
+}
+
+body.adm .lgc {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(28px,6vw,40px) clamp(20px,6vw,36px) clamp(22px,5vw,30px);
+  border-radius: 6px 6px 22px 6px;
+  transform: rotate(-.8deg);
+  box-shadow: 8px 8px 0 var(--edge);
+}
+
+body.adm .lgc:before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  background: #ffffffd9;
+  transform: rotate(2deg);
+  box-shadow: 0 1px 3px #0003;
+}
+
+body.adm .lgc .mk {
+  background: var(--y);
+  color: #151a3d;
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  transform: rotate(-6deg);
+  box-shadow: 3px 3px 0 var(--edge);
+  margin-bottom: 20px;
+}
+
+body.adm .lgc h2 {
+  font-size: clamp(1.8rem,6vw,2.3rem);
+  line-height: 1;
+}
+
+body.adm .lgc form {
+  margin-top: 22px;
+}
+
+body.adm .lgc label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 800;
+  font-size: .92rem;
+}
+
+body.adm .lgc label:first-child {
+  margin-top: 0;
+}
+
+body.adm .lgc input {
+  width: 100%;
+  min-height: 50px;
+}
+
+body.adm .lgc .lgb {
+  width: 100%;
+  margin-top: 24px;
+  min-height: 52px;
+}
+
+body.adm .lgx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+body.adm .lgx a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--y);
+  text-decoration-thickness: .4em;
+  text-underline-offset: -.15em;
+}
+
+body.adm .lgx .tg {
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+body.adm .lgc #lerr {
+  min-height: 1.3em;
+  margin-top: 12px;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* shell */
+body.adm .side {
+  background: var(--card);
+  border-right: 2px solid var(--edge);
+}
+
+body.adm .nv {
+  border: 2px solid transparent;
+  font-weight: 800;
+  color: var(--ink);
+  min-height: 46px;
+}
+
+body.adm .nv:hover {
+  background: color-mix(in srgb,var(--y) 45%,transparent);
+  color: var(--ink);
+}
+
+body.adm .nv.on {
+  background: var(--y);
+  color: #151a3d;
+  border-color: var(--edge);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+body.adm .nv em {
+  background: var(--edge);
+  color: var(--bg);
+}
+
+body.adm .logo i {
+  background: var(--y);
+  color: #151a3d;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  transform: rotate(-6deg);
+  box-shadow: 2px 2px 0 var(--edge);
+}
+
+body.adm .logo i.has {
+  background: #fff;
+}
+
+body.adm .who {
+  background: var(--m);
+  color: #151a3d;
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  transform: rotate(-1deg);
+  box-shadow: 3px 3px 0 var(--edge);
+}
+
+/* overview: sticky-note numbers */
+body.adm .kpi {
+  color: #151a3d;
+  border-radius: 6px;
+  transform: rotate(-.5deg);
+}
+
+body.adm .kpi small {
+  color: #2a3060;
+}
+
+body.adm .kpis .kpi:nth-child(1) {
+  background: var(--y);
+}
+
+body.adm .kpis .kpi:nth-child(2) {
+  background: var(--s);
+  transform: rotate(.5deg);
+}
+
+body.adm .kpis .kpi:nth-child(3) {
+  background: var(--p);
+}
+
+body.adm .kpis .kpi:nth-child(4) {
+  background: var(--m);
+  transform: rotate(.4deg);
+}
+
+body.adm .bars i {
+  background: var(--pri);
+  border: 2px solid var(--edge);
+  border-radius: 6px 6px 0 0;
+}
+
+body.adm .hb span {
+  border: 2px solid var(--edge);
+  height: 12px;
+  background: var(--card);
+}
+
+body.adm .hb span i {
+  background: var(--y);
+}
+
+body.adm .li:hover {
+  background: color-mix(in srgb,var(--y) 28%,transparent);
+}
+
+body.adm .li,
+body.adm .ur,
+body.adm .kv {
+  border-color: var(--line);
+}
+
+body.adm blockquote {
+  border-left: 4px solid var(--edge);
+  background: color-mix(in srgb,var(--y) 30%,transparent);
+}
+
+body.adm .ntc {
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+}
+
+/* dialogs */
+body.adm dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--edge);
+}
+
+body.adm dialog::backdrop {
+  background: #0a0e2499;
+}
+
+body.adm .dgh {
+  background: color-mix(in srgb,var(--y) 35%,var(--card));
+  border-bottom: 2px solid var(--edge);
+}
+
+body.adm .dgf {
+  border-top: 2px solid var(--edge);
+}
+
+body.adm .chat .b,
+body.adm .tl {
+  border-color: var(--edge);
+}
+
+body.adm .ud {
+  border: 2px solid #151a3d;
+  background: var(--y);
+  color: #151a3d;
+}
+
+/* tablets */
+@media (min-width:721px) and (max-width:1000px) {
+  body.adm .nv {
+    font-size: .92rem;
+    padding: 10px;
+  }
+  body.adm .kpis {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* big screens: keep the workspace centred */
+@media (min-width:1500px) {
+  body.adm main {
+    margin-inline: auto;
+  }
+}
+
+/* phones: bottom tab bar + sheets */
+@media (max-width:720px) {
+  body.adm .side {
+    background: var(--card);
+    border: 2px solid var(--edge);
+    box-shadow: 4px 4px 0 var(--edge);
+  }
+  body.adm .nv {
+    min-height: 48px;
+    border-radius: 16px;
+  }
+  body.adm .nv.on {
+    box-shadow: none;
+  }
+  body.adm dialog,
+  body.adm dialog.dlg-sm {
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -6px 0 var(--edge);
+  }
+  body.adm .lgc {
+    transform: none;
+    box-shadow: 6px 6px 0 var(--edge);
+  }
+  body.adm .kpi,
+  body.adm .who {
+    transform: none;
+  }
+}
+
+@media (max-width:380px) {
+  body.adm .lg {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  body.adm .lgx {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-height:560px) and (orientation:landscape) {
+  body.adm .lg {
+    align-items: start;
+  }
+  body.adm .lgc {
+    margin: 18px auto;
+  }
+}
+
+/* ===== dark-mode readability fix ===== */
+body.adm .kpi,
+body.adm .kpi *,
+body.adm .who,
+body.adm .who * {
+  color: #151a3d;
+}
