@@ -105,6 +105,61 @@
             parts: [IC('pencil-simple-fill', '#f7c948'), IC('star-fill', '#2f6f3e'), IC('music-notes-fill', '#e8884a')], mode: 'fall', n: 16,
             orn: TW('1f34e'), stk: TW('270f'), bh: 8,
             banner: 'repeating-linear-gradient(90deg,#f7c948 0 28px,#e8884a 28px 34px,#f7c948 34px 62px)'
+        },
+        lunar: {
+            name: 'Lunar New Year', tag: 'Red envelopes and lanterns', cat: 'Holidays', dates: 'Jan - Feb', greet: 'Gung hei fat choi! Wishing you luck and good fortune.',
+            a: ['#ffd24d', '#ff9a9a', '#ffe8a3', '#ffc3a0'], btn: '#b3121f', pri: '#b3121f', prid: '#ff8a8a', bg: '#fff5f3',
+            font: ['Cinzel Decorative', 700, 'serif'],
+            parts: [TW('1f9e7'), IC('star-fill', '#ffc83d'), TW('1f3ee')], mode: 'fall', n: 18,
+            orn: TW('1f3ee'), stk: TW('1f409'), bh: 10,
+            banner: 'repeating-linear-gradient(90deg,#c8102e 0 18px,#ffc83d 18px 22px)'
+        },
+        undas: {
+            name: "All Saints' Day", tag: 'Candles and quiet remembrance', cat: 'Holidays', dates: 'Nov 1 - 2', greet: 'Remembering those who came before us.',
+            a: ['#e8defa', '#f6d9e4', '#dfe9d6', '#d6e4f5'], btn: '#5b3f8c', pri: '#5b3f8c', prid: '#c4aaf0', bg: '#f6f3fb',
+            font: ['Cormorant Garamond', 700, 'serif'],
+            orn: TW('1f56f'), stk: TW('1f56f'), bh: 6,
+            banner: 'linear-gradient(90deg,#b9a3e3,#f3e8ff,#b9a3e3)'
+        },
+        sakura: {
+            name: 'Sakura Spring', tag: 'Soft petals in the breeze', cat: 'Seasons', dates: 'Feb - Mar', greet: 'Spring is here. Let new ideas bloom.',
+            a: ['#ffd6e4', '#ffc2d9', '#e8d5ff', '#d3ecff'], btn: '#c2477a', pri: '#b83c70', prid: '#ffa9c9', bg: '#fff6fa',
+            font: ['Dancing Script', 700, 'cursive'],
+            parts: [TW('1f338'), IC('flower-lotus-fill', '#ffb3cf'), TW('1f338')], mode: 'fall', n: 22, fast: .8,
+            orn: TW('1f338'), stk: TW('1f338'), bh: 8,
+            banner: 'repeating-linear-gradient(90deg,#ffc2d9 0 16px,#ffe3ee 16px 32px)'
+        },
+        science: {
+            name: 'Science & Space', tag: 'Rockets, planets and stars', cat: 'School life', dates: 'Science month', greet: 'Curious minds change the world. Share your idea!',
+            a: ['#c9b8ff', '#9be7ff', '#ffe29a', '#b6f0d0'], btn: '#5a3fd0', pri: '#5a3fd0', prid: '#b4a4ff', bg: '#f5f3ff',
+            font: ['Orbitron', 700, 'sans-serif'],
+            parts: [IC('star-fill', '#7c5cff'), TW('1fa90'), IC('sparkle-fill', '#22b8cf')], mode: 'rise', n: 18,
+            orn: TW('1f680'), stk: TW('1f680'), bh: 8,
+            banner: 'linear-gradient(90deg,#5a3fd0,#22b8cf,#5a3fd0)'
+        },
+        sports: {
+            name: 'Sports Fest', tag: 'Intramurals and school spirit', cat: 'School life', dates: 'Intramurals', greet: 'Go team! Share your ideas for a better campus.',
+            a: ['#ffd24d', '#ffab76', '#a6ecc2', '#a8d4ff'], btn: '#c63d0e', pri: '#c63d0e', prid: '#ffa074', bg: '#fff7f2',
+            font: ['Anton', 400, 'sans-serif'],
+            parts: [TW('1f3c0'), TW('26bd'), TW('1f3d0')], mode: 'fall', n: 14,
+            orn: TW('1f3c6'), stk: TW('1f3c0'), bh: 14,
+            banner: 'repeating-conic-gradient(#151a3d 0 25%,#ffffff 0 50%) 0 0/14px 14px'
+        },
+        fiesta: {
+            name: 'Fiesta', tag: 'Banderitas and confetti', cat: 'School life', dates: 'Foundation week', greet: 'Happy Foundation Week! Join the celebration.',
+            a: ['#ffd166', '#ff8fa3', '#7bdcb5', '#74c0fc'], btn: '#c92a4a', pri: '#c92a4a', prid: '#ff8fa3', bg: '#fdf7ff',
+            font: ['Lilita One', 400, 'sans-serif'],
+            parts: [IC('flag-pennant-fill', '#e63946'), IC('flag-pennant-fill', '#ffd166'), IC('flag-pennant-fill', '#06d6a0'), IC('flag-pennant-fill', '#118ab2')], mode: 'fall', n: 24,
+            orn: TW('1f38a'), stk: TW('1f38a'), bh: 10,
+            banner: 'repeating-linear-gradient(90deg,#e63946 0 16px,#ffd166 16px 32px,#06d6a0 32px 48px,#118ab2 48px 64px)'
+        },
+        pastel: {
+            name: 'Pastel Dreams', tag: 'Clouds, stars and soft colours', cat: 'Just for fun', dates: 'Anytime', greet: 'Soft vibes, big ideas.',
+            a: ['#ffe3f1', '#e1d5ff', '#d3f5ea', '#d7ecff'], btn: '#7c5cd6', pri: '#7050c8', prid: '#c7b6ff', bg: '#fbf8ff',
+            font: ['Chewy', 400, 'cursive'],
+            parts: [IC('cloud-fill', '#cfe3ff'), IC('star-fill', '#ffd6e8'), IC('moon-stars-fill', '#d6c7ff')], mode: 'rise', n: 16, fast: 1.2,
+            orn: TW('1f308'), stk: TW('2601'), bh: 8,
+            banner: 'linear-gradient(90deg,#ffc2e2,#d6c7ff,#b9e7ff,#c8f7dc,#fff1b8)'
         }
     };
 })();
