@@ -1,0 +1,602 @@
+/* ============================================================
+   Seasonal themes
+   The colours come from variables that seasons.js sets on <html>.
+   This file only maps them onto the existing tokens and styles the decorations.
+   ============================================================ */
+
+/* ---- theme font for headings on the student site ---- */
+html[data-season] body.stu :is(h1, h2, h3, h4, .logo, .sx b) {
+  font-family: var(--sfont), "Bricolage Grotesque", sans-serif;
+  font-weight: var(--sfw, 800);
+  letter-spacing: 0;
+}
+
+/* ---- colour mapping (light, then dark) ---- */
+html[data-season] body.stu,
+html[data-season] body.adm {
+  --pri: var(--sp);
+  --btn: var(--sb);
+  --y: var(--a1);
+  --p: var(--a2);
+  --m: var(--a3);
+  --s: var(--a4);
+  --bg: var(--sbg);
+  --rule: color-mix(in srgb, var(--sbg) 90%, var(--sb));
+}
+
+html[data-season][data-theme=dark] body.stu,
+html[data-season][data-theme=dark] body.adm {
+  --pri: var(--spd);
+  --bg: color-mix(in srgb, #1a1a1b 92%, var(--sb));
+  --rule: color-mix(in srgb, #1f1f21 90%, var(--sb));
+  --y: color-mix(in srgb, var(--a1) 88%, #000);
+  --p: color-mix(in srgb, var(--a2) 88%, #000);
+  --m: color-mix(in srgb, var(--a3) 88%, #000);
+  --s: color-mix(in srgb, var(--a4) 88%, #000);
+}
+
+/* ---- top ribbon ---- */
+#season-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--bh, 8px);
+  background: var(--banner);
+  z-index: 60;
+  pointer-events: none;
+}
+
+#season-banner.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* ---- hanging ornament (student site, tablets and up) ---- */
+#season-orn {
+  position: absolute;
+  top: 70px;
+  right: clamp(14px, 4vw, 56px);
+  z-index: 20;
+  line-height: 0;
+  transform-origin: 50% 0;
+  animation: swing 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#season-orn:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 22px;
+  background: var(--edge);
+}
+
+/* ---- greeting sticker under the school name ---- */
+.sgreet {
+  display: inline-block;
+  margin: 10px 0 0 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--edge);
+  border-radius: 99px;
+  background: var(--y);
+  color: #151a3d;
+  font-weight: 800;
+  font-size: .92rem;
+  transform: rotate(1.2deg);
+}
+
+/* ---- falling / rising decorations ---- */
+#fx-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 40;
+}
+
+#fx-layer img {
+  position: absolute;
+  top: -6vh;
+  height: auto;
+  animation: fx-fall linear infinite;
+  will-change: transform;
+}
+
+#fx-layer.rise img {
+  top: auto;
+  bottom: -6vh;
+  animation-name: fx-rise;
+}
+
+/* ---- delete + reply animations (staff desk) ---- */
+dialog.fx-crumple {
+  animation: crumple .54s cubic-bezier(.55, 0, .8, .3) forwards;
+}
+
+.chat .b.fx-pop {
+  animation: bubble-pop .55s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+/* ---- keyframes ---- */
+@keyframes fx-fall {
+  to { transform: translate3d(var(--dx), 112vh, 0) rotate(360deg); }
+}
+
+@keyframes fx-rise {
+  to { transform: translate3d(var(--dx), -112vh, 0) rotate(25deg); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes twinkle {
+  50% { opacity: .65; }
+}
+
+@keyframes crumple {
+  30% { transform: scale(.93) rotate(-2deg); }
+  100% { transform: translate(24vw, 38vh) scale(.06) rotate(18deg); opacity: 0; filter: blur(3px); }
+}
+
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateY(16px) scale(.6); }
+}
+
+@media (max-width: 720px) {
+  #season-orn { display: none; }
+  .sgreet { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fx-layer, #season-orn { display: none; }
+}
+
+/* ---- artwork: wallpaper, orn image, corner stickers, tile previews ---- */
+#season-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .06;
+  background-image: var(--stk), var(--stk);
+  background-size: 84px 84px, 84px 84px;
+  background-position: 0 0, 42px 42px;
+}
+
+#season-orn img {
+  display: block;
+  width: 64px;
+  height: auto;
+}
+
+.sgreet img {
+  width: 20px;
+  height: 20px;
+  margin: -3px 8px -3px -4px;
+  vertical-align: middle;
+}
+
+.scredit {
+  margin: 0;
+  padding: 0 16px 96px;
+  text-align: center;
+  font-size: .72rem;
+  color: var(--mute);
+}
+
+html[data-season] body.stu .fc:after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: -18px;
+  width: 46px;
+  height: 46px;
+  background: var(--stk) center / contain no-repeat;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 3px 3px #0004);
+}
+
+@media (max-width: 720px) {
+  html[data-season] body.stu .fc:after { width: 36px; height: 36px; right: -8px; top: -14px; }
+}
+
+/* ============================================================
+   Theme studio (staff Account page)
+   ============================================================ */
+.tshead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tlive {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--edge);
+  border-radius: 99px;
+  background: var(--m);
+  color: #151a3d;
+  font-size: .85rem;
+}
+
+.tlive:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a06b;
+  animation: lvp 2s infinite;
+}
+
+.tsbody {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.tsprev {
+  position: sticky;
+  top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.tsmeta {
+  display: grid;
+  gap: 2px;
+}
+
+.tsmeta b {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.tsmeta small {
+  color: var(--mute);
+}
+
+.ts-dates {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border: 2px solid var(--edge);
+  border-radius: 99px;
+  background: var(--y);
+  color: #151a3d;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.tsacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tsacts .btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+.tfx {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.tfx input {
+  width: 20px;
+  height: 20px;
+}
+
+.tscat section + section {
+  margin-top: 22px;
+}
+
+.tscat h4 {
+  margin: 0 0 10px;
+  font-size: .9rem;
+  color: var(--mute);
+}
+
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 14px;
+}
+
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.tcard:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0 var(--edge);
+}
+
+.tcard.on {
+  outline: 3px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.tcard:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.tc-cover {
+  position: relative;
+  height: 86px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--a1), var(--a3));
+}
+
+.tc-rib {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+}
+
+.tc-cover img {
+  position: absolute;
+  right: 10px;
+  bottom: -6px;
+  width: 64px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 4px 4px #0003);
+}
+
+.tc-body {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+
+.tc-body b {
+  font-family: var(--f);
+  font-size: 1.1rem;
+  line-height: 1.15;
+}
+
+.tc-body small {
+  color: var(--mute);
+  font-size: .78rem;
+}
+
+.tc-body em {
+  font-style: normal;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--pri);
+}
+
+.tc-live {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: #16a06b;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+/* ---- mini preview of the student page ---- */
+.tprev {
+  --e: #151a3d;
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  border: 2px solid var(--e);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--e);
+  box-shadow: 5px 5px 0 var(--edge);
+}
+
+.tp-rib {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+
+.tp-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 16px 8px;
+  font-size: .8rem;
+}
+
+.tp-bar i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--e);
+  border-radius: 7px;
+  background: var(--a1);
+  font-style: normal;
+  font-weight: 800;
+  transform: rotate(-6deg);
+}
+
+.tp-orn {
+  position: absolute;
+  top: 50px;
+  right: 14px;
+  z-index: 2;
+  width: 46px;
+  line-height: 0;
+  transform-origin: 50% 0;
+  animation: swing 4.5s ease-in-out infinite;
+}
+
+.tp-orn img,
+.tp-orn svg {
+  width: 100%;
+  height: auto;
+}
+
+.tp-hero {
+  position: relative;
+  z-index: 2;
+  padding: 10px 16px 18px;
+}
+
+.tp-greet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 78%;
+  padding: 3px 10px;
+  border: 2px solid var(--e);
+  border-radius: 99px;
+  background: var(--a1);
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  transform: rotate(-1.5deg);
+}
+
+.tp-greet img {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.tp-h {
+  margin: 12px 0 14px;
+  max-width: 85%;
+  font-family: var(--f);
+  font-weight: var(--fw);
+  font-size: 1.9rem;
+  line-height: 1.02;
+  color: var(--e);
+}
+
+.tp-notes {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tp-notes i {
+  position: relative;
+  display: grid;
+  min-width: 78px;
+  padding: 10px 12px;
+  border-radius: 3px 3px 14px 3px;
+  background: var(--a1);
+  font-style: normal;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 10px 12px -8px #0007;
+  transform: rotate(-3deg);
+}
+
+.tp-notes i.b {
+  background: var(--a2);
+  transform: rotate(2.5deg);
+}
+
+.tp-notes small {
+  margin-top: 4px;
+  font-size: .62rem;
+  font-weight: 700;
+}
+
+.tp-stk {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  width: 28px;
+  transform: rotate(12deg);
+}
+
+.tp-btn {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 2px solid var(--e);
+  border-radius: 12px;
+  background: var(--btn);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--e);
+}
+
+.tp-p {
+  position: absolute;
+  top: -8%;
+  left: calc(var(--i) * 16% + 4%);
+  z-index: 1;
+  width: 18px;
+  line-height: 0;
+  animation: tp-fall 7s linear infinite;
+  animation-delay: calc(var(--i) * -1.1s);
+}
+
+.tp-p img {
+  width: 100%;
+}
+
+.tprev.rise .tp-p {
+  top: auto;
+  bottom: -8%;
+  animation-name: tp-rise;
+}
+
+#ts_prev.swap {
+  animation: swap .35s cubic-bezier(.2, 1.2, .4, 1);
+}
+
+@keyframes tp-fall {
+  to { transform: translateY(440px) rotate(200deg); }
+}
+
+@keyframes tp-rise {
+  to { transform: translateY(-440px) rotate(30deg); }
+}
+
+@keyframes swap {
+  from { opacity: 0; transform: scale(.96); }
+}
+
+@media (max-width: 900px) {
+  .tsbody { grid-template-columns: 1fr; }
+  .tsprev { position: static; }
+}
+
+@media (max-width: 480px) {
+  .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tc-cover { height: 72px; }
+  .tc-cover img { width: 52px; }
+  .tp-h { font-size: 1.6rem; }
+}
