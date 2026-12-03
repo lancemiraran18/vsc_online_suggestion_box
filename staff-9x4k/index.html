@@ -3,211 +3,76 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <title>Suggestion Box · Veritas College of Irosin</title>
-    <meta name="description" content="Share suggestions, feedback and concerns with the Student Council.">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@700&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script src="assets/js/compat.js"></script>
-    <script src="assets/js/theme.js"></script>
-    <script src="assets/js/icons.js"></script>
-    <script src="assets/js/themes.js"></script>
-    <script src="assets/js/seasons.js"></script>
-    <script src="assets/js/brand.js"></script>
-    <script src="assets/js/media.js"></script>
-    <script src="assets/js/student-boot.js"></script>
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/student-skin.css">
-    <link rel="stylesheet" href="assets/css/seasons.css">
-    <link rel="stylesheet" href="assets/css/student.css">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Staff Desk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="../assets/js/compat.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/icons.js"></script>
+    <script src="../assets/js/themes.js"></script>
+    <script src="../assets/js/seasons.js"></script>
+    <script src="../assets/js/theme-studio.js"></script>
+    <script src="../assets/js/brand.js"></script>
+    <script src="../assets/js/media.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/staff-skin.css">
+    <link rel="stylesheet" href="../assets/css/seasons.css">
   </head>
-  <body class="stu">
-    <a class="skip" href="#main">Skip to content</a>
+  <body class="adm">
     <div id="live" class="sr" role="status" aria-live="polite"></div>
-    <nav aria-label="Primary">
-      <div class="wrap">
-        <div class="logo"><i>V</i><span data-b="nav">VCI Suggestion Box</span></div>
-        <div><a href="#share">Share</a><a href="#track">Track</a><a href="#updates">Updates</a><a href="#faq">How it works</a><button class="tg" aria-label="Switch light or dark mode"></button></div>
-      </div>
-    </nav>
-
-    <main id="main" tabindex="-1">
-      <header class="hero wrap">
-        <div class="hl">
-          <span class="badge" data-b="badge">Veritas College of Irosin · Student Council</span><br><br>
-          <h1>Your voice shapes <em>our campus.</em></h1>
-          <p>Share ideas, feedback or concerns in under two minutes. Every message is anonymous — then track what happens next with your private code.</p>
-          <a class="btn" href="#share" style="text-decoration:none;display:inline-block">Send feedback</a>
-          <a class="btn ghost" href="#track" style="text-decoration:none;display:inline-block">Track a submission</a>
-        </div>
-        <div class="hr">
-          <div class="fc a" id="fcA"><b>More shaded seats at the quad</b><br><span class="badge">Under Review</span></div>
-          <div class="fc b" id="fcB"><b>Canteen: add veggie options</b><br><span class="badge Resolved">Resolved</span></div>
-          <div class="fc c"><svg class="i"><use href="#i-lock"/></svg> 100% anonymous</div>
-        </div>
-      </header>
-
-      <section class="wrap rv" style="padding-top:6px">
-        <div class="grid how-row">
-          <div class="card hw c1">
-            <i><svg class="i"><use href="#i-pen"/></svg></i>
-            <h3>Write it</h3>
-            <p class="mute">Pick a category and tell us what's on your mind.</p>
-          </div>
-          <div class="card hw c2">
-            <i><svg class="i"><use href="#i-key"/></svg></i>
-            <h3>Get a code</h3>
-            <p class="mute">A private code lets you check progress anytime.</p>
-          </div>
-          <div class="card hw c3">
-            <i><svg class="i"><use href="#i-trend"/></svg></i>
-            <h3>See it happen</h3>
-            <p class="mute">Follow the status and read the council's reply.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Share -->
-      <section id="share" class="wrap rv">
-        <h2>Send a suggestion</h2>
-        <p class="mute" style="margin:8px 0 22px">Takes about two minutes.</p>
-        <form class="card" id="f" autocomplete="off">
-          <div class="notice hide" id="setup">Preview mode: add your Supabase URL and key in <code>assets/config.js</code> to turn on sending and tracking.</div>
-          <div id="formBox">
-            <label class="q" id="kl">What are you sharing?</label>
-            <div class="chips" id="kinds" role="group" aria-labelledby="kl"></div>
-            <label class="q" for="cat">Which category fits best?</label><select id="cat" required></select>
-            <label class="q" for="title">Title</label><input id="title" maxlength="120" required placeholder="A short summary">
-            <label class="q row" for="body">Details <small class="mute"><span id="cnt">0</span>/3000</small></label><textarea id="body" maxlength="3000" required placeholder="Tell us what happened, what you'd like to change, and why."></textarea>
-            <input id="hp" class="hide" tabindex="-1">
-            <p class="mute" style="margin-top:14px;font-size:.88rem"><svg class="i"><use href="#i-lock"/></svg> Always anonymous — we never ask for your name.</p>
-            <div class="quota" id="quota"></div>
-            <button class="btn" id="send" style="width:100%">Submit</button>
-            <p class="mute" style="font-size:.82rem;margin-top:12px">Not for emergencies or urgent safeguarding — please speak to a teacher or school officer directly.</p>
-          </div>
-          <div id="done" class="hide" style="text-align:center">
-            <svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
-            <h2>Message sent</h2>
-            <p class="mute">Save this private code to track your submission.</p>
-            <div class="code" id="ref"></div>
-            <label style="display:flex;gap:8px;justify-content:center;align-items:center;font-weight:600;margin:6px 0 16px"><input type="checkbox" id="rem" checked style="width:18px;height:18px"> Remember this code on this device</label><button class="btn ghost" type="button" id="copy">Copy code</button>
-            <button class="btn" type="button" id="again">Send another</button>
-          </div>
+    <div id="login" class="lg">
+      <div class="card lgc">
+        <div class="mk"><svg class="i"><use href="#i-shield"/></svg></div>
+        <h2>Staff sign in</h2>
+        <p class="mute" style="margin-top:6px" data-b="school">Veritas College of Irosin · Suggestion Box</p>
+        <form id="lf">
+          <label for="em">Email</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><button class="btn lgb">Sign in</button>
+          <div class="lgx"><a href="#" id="fp">Forgot password?</a><button type="button" class="tg" aria-label="Switch light or dark mode"></button></div>
+          <p id="lerr" class="mute" role="alert"></p>
         </form>
-      </section>
+      </div>
+    </div>
+    <div id="app" class="shell" hidden>
+      <aside class="side">
+        <div class="logo"><i>V</i><span data-b="desk">Staff Desk</span></div>
+        <button class="nv" data-v="overview"><svg class="i"><use href="#i-grid"/></svg><span>Overview</span></button>
+        <button class="nv" data-v="inbox"><svg class="i"><use href="#i-inbox"/></svg><span>Inbox</span><em id="nb" hidden></em></button>
+        <button class="nv" data-v="updates"><svg class="i"><use href="#i-megaphone"/></svg><span>Updates</span></button>
+        <button class="nv" data-v="themes"><svg class="i"><use href="#i-palette"/></svg><span>Themes</span></button>
+        <button class="nv" data-v="account"><svg class="i"><use href="#i-user"/></svg><span>Account</span></button>
+        <div class="who" id="who"></div>
+      </aside>
+      <main>
+        <header class="top">
+          <h1 id="vt">Overview</h1>
+          <div class="acts"><span class="live off" id="lv" title="Connecting…"><i></i><span>Syncing</span></span><button class="ib" id="xp" hidden title="Export CSV" aria-label="Export CSV"><svg class="i"><use href="#i-download"/></svg></button><button class="ib" id="rf" title="Refresh" aria-label="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button><button class="ib tg" aria-label="Toggle theme"></button><button class="ib" id="out" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg></button></div>
+        </header>
+        <div id="view"></div>
+      </main>
+    </div>
 
-      <!-- Track -->
-      <section id="track" class="wrap rv">
-        <h2>Track your submission</h2>
-        <p class="mute" style="margin:8px 0 22px">Enter the private code you received.</p>
-        <div class="card">
-          <div id="mine" class="mine"></div>
-          <form class="row" id="tf" style="flex-wrap:nowrap"><input id="tcode" aria-label="Your private code" placeholder="VCI-XXXX-XXXX" style="text-transform:uppercase;font-weight:700"><button class="btn">Check</button></form>
-          <div id="tres"></div>
-        </div>
-      </section>
-
-      <!-- Updates -->
-      <section id="updates" class="wrap rv">
-        <h2>You spoke. We acted.</h2>
-        <p class="mute" style="margin:8px 0 22px">Approved updates from the Student Council and school.</p>
-        <div class="chips" id="ufil" style="margin-bottom:18px"></div>
-        <div class="grid" id="ulist"></div>
-      </section>
-
-      <!-- Faq -->
-      <section id="faq" class="wrap rv">
-        <h2>How submissions are handled</h2>
-        <p class="mute" style="margin:8px 0 24px;max-width:640px">From the moment you press Submit, every message follows the same steps, so nothing gets lost and you always know where it stands.</p>
-        <div class="flow">
-          <div class="fs">
-            <b>1</b>
-            <h4>You submit</h4>
-            <p>Your message is saved securely and you receive a private reference code.</p>
-          </div>
-          <div class="fs">
-            <b>2</b>
-            <h4>It is reviewed</h4>
-            <p>A Student Council reviewer reads it, with a target of 3 school days, and sets its priority.</p>
-          </div>
-          <div class="fs">
-            <b>3</b>
-            <h4>It is routed</h4>
-            <p>It goes to the council or the right school office, and the status changes to Under Review or In Progress.</p>
-          </div>
-          <div class="fs">
-            <b>4</b>
-            <h4>Action is taken</h4>
-            <p>The council acts on it or raises it with the administration. You may receive a message or a photo as proof.</p>
-          </div>
-          <div class="fs">
-            <b>5</b>
-            <h4>You get an answer</h4>
-            <p>Every message ends as Resolved or Declined. A declined message always comes with a written reason.</p>
-          </div>
-          <div class="fs">
-            <b>6</b>
-            <h4>The school sees the results</h4>
-            <p>Totals by category help council reports, and approved improvements are posted under Updates, without names.</p>
-          </div>
-        </div>
-        <div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-          <div class="card info">
-            <h3>How your message becomes action</h3>
-            <ul>
-              <li>Reviewers sort messages by priority, so urgent items come first.</li>
-              <li>Anything still unanswered stays on the council's "Needs attention" list until it is closed.</li>
-              <li>Recurring topics are counted by category, which gives the council evidence for its recommendations.</li>
-            </ul>
-          </div>
-          <div class="card info">
-            <h3>If a message is declined</h3>
-            <ul>
-              <li>You will always see a written reason on your tracking page.</li>
-              <li>A decline is not the end. You can send a new message with more details.</li>
-            </ul>
-          </div>
-          <div class="card info">
-            <h3>Two-way conversation</h3>
-            <ul>
-              <li>Reviewers can message you and attach photos as proof of progress.</li>
-              <li>When they allow replies, you can answer right on your tracking page.</li>
-            </ul>
-          </div>
-          <div class="card info">
-            <h3>Confidential concerns</h3>
-            <ul>
-              <li>We never ask for your name.</li>
-              <li>Sensitive items are visible only to specifically authorized staff.</li>
-              <li>This is not for emergencies. For urgent safety matters, speak to a teacher, the guidance office or a school officer.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card" style="margin-top:22px">
-          <details>
-            <summary>Is anonymous really anonymous?</summary>
-            <p>Every message is anonymous: we never ask for your name or contact. To prevent spam, each device may send 3 messages a day using a random code that is not linked to your message. The hosting platform may still keep ordinary technical logs, so we can't promise complete anonymity.</p>
-          </details>
-          <details>
-            <summary>Who can read my message?</summary>
-            <p>Only authorized Student Council officers and designated school personnel. Sensitive concerns are limited to specifically authorized staff.</p>
-          </details>
-          <details>
-            <summary>What if I lose my code?</summary>
-            <p>Codes can't be recovered because we don't know who sent a message. After sending, tick "Remember this code on this device", or save it somewhere safe.</p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer class="wrap mute" style="padding:30px 20px 40px;font-size:.85rem"><span data-b="foot"></span></footer>
-    <div class="burstBox" id="burstBox"></div>
-
-    <dialog id="lb" aria-label="Image preview">
-      <button class="lb-x" type="button" aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="lb-st"><img id="lbi" alt=""></div>
+    <dialog id="dlg" aria-label="Submission details">
+      <div id="dbody" class="dbody"></div>
     </dialog>
-    <div class="tabbar" role="navigation" aria-label="Quick navigation"><a href="#share"><b><svg class="i"><use href="#i-pen"/></svg></b>Share</a><a href="#track"><b><svg class="i"><use href="#i-search"/></svg></b>Track</a><a href="#updates"><b><svg class="i"><use href="#i-megaphone"/></svg></b>Updates</a><a href="#faq"><b><svg class="i"><use href="#i-shield"/></svg></b>Process</a></div>
+
+    <dialog id="cf" class="dlg-sm" aria-label="Confirm delete">
+      <div class="dgb">
+        <h3 style="margin-bottom:8px">Delete this submission?</h3>
+        <p class="mute">This permanently removes it, including your reply and notes. It can't be undone.</p>
+      </div>
+      <div class="dgf"><button class="btn ghost" data-a="cno">Cancel</button><button class="btn danger" data-a="cyes">Delete</button></div>
+    </dialog>
+
+    <dialog id="dc" class="dlg-sm" aria-label="Discard unsaved changes">
+      <div class="dgb">
+        <h3 style="margin-bottom:8px">Discard your changes?</h3>
+        <p class="mute">You have edits that are not saved yet. If you leave now, they will be lost.</p>
+      </div>
+      <div class="dgf"><button class="btn ghost" data-a="dkeep">Keep editing</button><button class="btn danger" data-a="dyes">Discard</button></div>
+    </dialog>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/student.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/staff.js"></script>
   </body>
 </html>
