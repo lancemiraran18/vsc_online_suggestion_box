@@ -4,7 +4,7 @@
    Needs themes.js and seasons.js to be loaded first.
    ============================================================ */
 (() => {
-    const T = THEME.list, GROUPS = ['Default', 'Holidays', 'Seasons', 'School life'];
+    const T = THEME.list, GROUPS = ['Default', 'Holidays', 'Seasons', 'School life', 'Just for fun'];
     let chosen = null, fontsLoaded = false;
 
     const live = () => (BRAND.get().theme in T ? BRAND.get().theme : 'classic');
@@ -58,7 +58,7 @@
         }).join('');
         return `<div class="card panel tstudio" style="grid-column:1/-1">
             <div class="tshead">
-                <div><h3>Theme studio</h3><p class="mute">${isAdmin ? 'Pick a theme, check the preview, then publish. It restyles the staff desk and the student site for everyone.' : 'Only an admin can change the theme.'}</p></div>
+                <div><h3>Pick a look</h3><p class="mute">${isAdmin ? 'Pick a theme, check the preview, then publish. It restyles the staff desk and the student site for everyone.' : 'Only an admin can change the theme.'}</p></div>
                 <span class="tlive">Live now <b>${T[lv].name}</b></span>
             </div>
             <div class="tsbody">
