@@ -20,7 +20,7 @@ BRAND.load(sb);
 
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), I = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const ST = ['Received', 'Under Review', 'In Progress', 'Resolved', 'Declined'], CATS = ['Academics', 'School Facilities', 'Canteen', 'Student Services', 'School Events', 'Student Council', 'Other Concerns'], KINDS = ['Suggestion', 'Concern', 'Feedback'], PRI = ['Low', 'Normal', 'High'];
-const COL = { 'Received': '#e9b44c', 'Under Review': '#4f7cff', 'In Progress': '#8b5cf6', 'Resolved': '#16a06b', 'Declined': '#e5484d' }, TITLES = { overview: 'Overview', inbox: 'Inbox', updates: 'Public updates', account: 'Account' };
+const COL = { 'Received': '#e9b44c', 'Under Review': '#4f7cff', 'In Progress': '#8b5cf6', 'Resolved': '#16a06b', 'Declined': '#e5484d' }, TITLES = { overview: 'Overview', inbox: 'Inbox', updates: 'Public updates', themes: 'Themes', account: 'Account' };
 const TPL = { 'Thank you': 'Thank you for sharing this with us. We have received it and will review it shortly.', 'Under review': 'Your submission is now being reviewed by the Student Council. We will post an update here as soon as there is progress.', 'Resolved': 'Thank you for your patience. This has been addressed. We appreciate you speaking up.', 'Not feasible': 'We carefully considered your suggestion. Unfortunately we cannot put it in place right now, but we have noted it for future planning.', 'Need more info': 'Thank you for reaching out. Could you send a new message with more details and mention this reference code so we can follow up?' };
 const IMG = { test: s => MEDIA.ok(s) };
 let U = [], uedit = null, uimg, pimg, pend, rows = [], me = {}, view = 'overview', F = { q: '', s: '', c: '', k: '', o: 'new' }, cur = null, tt;
@@ -174,7 +174,7 @@ function go(v) { if (v != view)
     MSG = {}; SHOWN = 30; view = v; uedit = null; uimg = undefined; $('vt').textContent = TITLES[v]; $('xp').hidden = v != 'inbox'; render(); nav(); scrollTo(0, 0); }
 
 function render() { if (view == 'updates')
-    return upd(); $('view').innerHTML = ({ overview: ovw, inbox, account: acct })[view](); }
+    return upd(); $('view').innerHTML = ({ overview: ovw, inbox, themes: themesView, account: acct })[view](); }
 
 const kpi = (l, v, s = '') => `<div class="card kpi"><small>${l}</small><b>${v}</b><small>${s || '&nbsp;'}</small></div>`;
 const od = r => r.status == 'Received' && Date.now() - new Date(r.created_at) > 3 * 864e5;
@@ -545,6 +545,8 @@ async function act(a, el) {
             const r = el.getBoundingClientRect();
             FX.pop(r.left + r.width / 2, r.top, THEME.art(), 22);
             toast('Theme published. Students will see it now.');
+            if (view == 'themes')
+                render();
         });
     if (a == 'sbrand') {
         const b = { school_name: v('b_school') || BRAND.D.school_name, short_name: v('b_short') || BRAND.D.short_name, council_name: v('b_council') || BRAND.D.council_name }, p = { ...b, updated_at: new Date().toISOString() };
@@ -609,10 +611,13 @@ function renderUpd() {
 <div class="card panel"><h3>All updates</h3>${legacyBanner()}${U.map(u => `<div class="ur">${u.image && IMG.test(u.image) ? `<img class="th" src="${u.image}" alt="">` : ''}<div style="flex:1;min-width:0"><b>${esc(u.title)}</b>${u.pinned ? ' <span class="badge">Pinned</span>' : ''}<p class="mute">${esc(u.body.slice(0, 110))}${u.body.length > 110 ? '…' : ''}</p><small class="mute">${esc(u.category || 'General')} · ${esc(u.outcome || 'Implemented')} · ${u.published ? 'Visible' : 'Hidden'} · ${ago(u.created_at)}</small></div><div class="ua"><button class="ib sm" data-a="uedit" data-id="${u.id}" aria-label="Edit">${I('pen')}</button><button class="btn ghost sm" data-a="tgl" data-id="${u.id}" data-p="${u.published}">${u.published ? 'Hide' : 'Show'}</button><button class="ib sm" data-a="udel" data-id="${u.id}" aria-label="Delete">${I('trash')}</button></div></div>`).join('') || '<div class="empty">No updates yet.</div>'}</div></div>`;
 }
 
+const themesView = () => THEME.panel
+    ? `<div class="g2" style="grid-template-columns:1fr">${THEME.panel(me.role == 'admin')}</div>`
+    : '<div class="card panel"><div class="empty">The theme scripts are missing. Upload themes.js, seasons.js and theme-studio.js.</div></div>';
 const acct = () => {
     pend = undefined;
     const br = BRAND.get(), ad = me.role == 'admin', dis = ad ? '' : 'disabled';
-    return `<div class="g2" style="grid-template-columns:1fr 1fr">${THEME.panel ? THEME.panel(ad) : ''}<div class="card panel" style="grid-column:1/-1"><h3>School branding</h3><div class="brand"><div><div class="lp" id="lp">${br.logo ? `<img src="${esc(br.logo)}" alt="">` : `<span>${esc((br.short_name[0] || 'V').toUpperCase())}</span>`}</div>${ad ? `<input type="file" id="lgf" accept="image/*" hidden><div style="margin-top:12px;display:flex;gap:6px"><button class="btn ghost sm" data-a="logo">Upload logo</button><button class="btn ghost sm" data-a="rlogo">Remove</button></div>` : ''}</div>
+    return `<div class="g2" style="grid-template-columns:1fr 1fr"><div class="card panel" style="grid-column:1/-1"><h3>School branding</h3><div class="brand"><div><div class="lp" id="lp">${br.logo ? `<img src="${esc(br.logo)}" alt="">` : `<span>${esc((br.short_name[0] || 'V').toUpperCase())}</span>`}</div>${ad ? `<input type="file" id="lgf" accept="image/*" hidden><div style="margin-top:12px;display:flex;gap:6px"><button class="btn ghost sm" data-a="logo">Upload logo</button><button class="btn ghost sm" data-a="rlogo">Remove</button></div>` : ''}</div>
 <div style="flex:1;width:100%"><div class="two3"><div><label>School name</label><input id="b_school" maxlength="80" value="${esc(br.school_name)}" ${dis}></div><div><label>Short name <small class="mute">· top bar</small></label><input id="b_short" maxlength="12" value="${esc(br.short_name)}" ${dis}></div><div><label>Council or office</label><input id="b_council" maxlength="60" value="${esc(br.council_name)}" ${dis}></div></div>${ad ? '<br><button class="btn" data-a="sbrand">Save branding</button> <small class="mute" style="margin-left:8px">PNG, JPG, SVG or WebP. Resized automatically.</small>' : '<p class="mute" style="margin-top:12px">Only admins can change branding.</p>'}</div></div></div><div class="card panel"><h3>Your account</h3><div class="kv"><span>Name</span><b>${esc(me.name || '—')}</b></div><div class="kv"><span>Email</span><b>${esc(me.email)}</b></div><div class="kv"><span>Role</span><b>${esc(me.role)}</b></div>${me.pending ? `<div class="kv"><span>Pending email</span><b>${esc(me.pending)}</b></div>` : ''}<br><button class="btn ghost" data-a="outall">${I('logout')} Sign out of all devices</button></div>
 <div class="card panel"><h3>Change email</h3>${me.pending ? `<div class="ntc warn" style="margin:0 0 14px"><b>Waiting for confirmation</b><br>A link was sent to ${esc(me.pending)}. Your sign-in email stays ${esc(me.email)} until you open it. If a link also reached your current inbox, open that one too.<br><button class="btn ghost sm" data-a="rsem">Resend email</button></div>` : ''}<p class="mute" style="font-size:.9rem">We email a confirmation link. Your sign-in email only changes after you open it, so use an address you can read.</p><label>New email</label><input id="ne" type="email" autocomplete="email">${recovery ? '' : '<label>Current password</label><input id="ec" type="password" autocomplete="current-password">'}<br><button class="btn" data-a="chem">Update email</button>${mbox('em')}</div>
 <div class="card panel" style="grid-column:1/-1"><h3>Change password</h3>${recovery ? '<div class="ntc warn" style="margin:0 0 14px">You opened a password-reset link, so you can choose a new password without entering the old one.</div>' : ''}<div class="two3">${recovery ? '' : '<div><label>Current password</label><input id="cp" type="password" autocomplete="current-password"></div>'}<div><label>New password <small class="mute">&middot; 8+ characters</small></label><input id="np" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input id="np2" type="password" autocomplete="new-password"></div></div><br><button class="btn" data-a="chpw">Update password</button>${mbox('pw')}</div></div>`;
