@@ -399,7 +399,11 @@ async function act(a, el) {
         if (error || !data?.length)
             return toast('Delete failed. Run supabase_update_3.sql first.');
         rows = rows.filter(x => x.id != cur.id);
+        const box = $('dlg').getBoundingClientRect();
+        await FX.crumple($('dlg'));
         $('dlg').close();
+        $('dlg').classList.remove('fx-crumple');
+        FX.pop(box.left + box.width / 2, box.top + box.height / 2, ['▪', '▫', '✕', '▪'], 18);
         render();
         nav();
         return toast('Submission deleted');
@@ -451,7 +455,12 @@ async function act(a, el) {
                 markDirty();
             }
             toast(fell ? 'Message sent. The photo was kept inline; run supabase_update_7.sql for faster photo storage.' : 'Message sent', fell ? 6500 : 3000);
-            return loadThread(cur.id);
+            FX.plane(el);
+            await loadThread(cur.id);
+            const last = $('cht') && $('cht').lastElementChild;
+            if (last)
+                last.classList.add('fx-pop');
+            return;
         }
         finally {
             if (el)
@@ -517,6 +526,26 @@ async function act(a, el) {
         pend = null;
         return $('lp').innerHTML = '<span>' + esc((v('b_short')[0] || 'V').toUpperCase()) + '</span>';
     }
+    if (a == 'tpick')
+        return THEME.choose(el.dataset.t);
+    if (a == 'tfull')
+        return THEME.select(THEME.picked());
+    if (a == 'tsave')
+        return guard(el, async () => {
+            const t = THEME.picked(), fx = $('t_fx').checked;
+            const { data, error } = await sb.from('settings').update({ theme: t, theme_fx: fx, updated_at: new Date().toISOString() }).eq('id', 1).select();
+            if (error) {
+                console.error('Theme save failed:', error);
+                const missing = /theme|column|schema cache/i.test(error.message || '');
+                return toast(missing ? 'The database is missing the theme settings. Run supabase_update_8.sql in Supabase, then try again.' : 'Could not save the theme: ' + error.message, 8000);
+            }
+            if (!data?.length)
+                return toast('Nothing was saved. Your account may not be allowed to change settings, or the settings row is missing. Run supabase_update_4.sql and sign in as an admin.', 8000);
+            BRAND.set({ ...BRAND.get(), theme: t, theme_fx: fx });
+            const r = el.getBoundingClientRect();
+            FX.pop(r.left + r.width / 2, r.top, THEME.art(), 22);
+            toast('Theme published. Students will see it now.');
+        });
     if (a == 'sbrand') {
         const b = { school_name: v('b_school') || BRAND.D.school_name, short_name: v('b_short') || BRAND.D.short_name, council_name: v('b_council') || BRAND.D.council_name }, p = { ...b, updated_at: new Date().toISOString() };
         if (pend !== undefined)
@@ -524,7 +553,7 @@ async function act(a, el) {
         const { data, error } = await sb.from('settings').update(p).eq('id', 1).select();
         if (error || !data?.length)
             return toast('Could not save. Run supabase_update_4.sql and sign in as an admin.');
-        BRAND.set({ ...b, logo: pend === undefined ? BRAND.get().logo : pend });
+        BRAND.set({ ...BRAND.get(), ...b, logo: pend === undefined ? BRAND.get().logo : pend });
         pend = undefined;
         toast('Branding saved');
         return render();
@@ -583,7 +612,7 @@ function renderUpd() {
 const acct = () => {
     pend = undefined;
     const br = BRAND.get(), ad = me.role == 'admin', dis = ad ? '' : 'disabled';
-    return `<div class="g2" style="grid-template-columns:1fr 1fr"><div class="card panel" style="grid-column:1/-1"><h3>School branding</h3><div class="brand"><div><div class="lp" id="lp">${br.logo ? `<img src="${esc(br.logo)}" alt="">` : `<span>${esc((br.short_name[0] || 'V').toUpperCase())}</span>`}</div>${ad ? `<input type="file" id="lgf" accept="image/*" hidden><div style="margin-top:12px;display:flex;gap:6px"><button class="btn ghost sm" data-a="logo">Upload logo</button><button class="btn ghost sm" data-a="rlogo">Remove</button></div>` : ''}</div>
+    return `<div class="g2" style="grid-template-columns:1fr 1fr">${THEME.panel ? THEME.panel(ad) : ''}<div class="card panel" style="grid-column:1/-1"><h3>School branding</h3><div class="brand"><div><div class="lp" id="lp">${br.logo ? `<img src="${esc(br.logo)}" alt="">` : `<span>${esc((br.short_name[0] || 'V').toUpperCase())}</span>`}</div>${ad ? `<input type="file" id="lgf" accept="image/*" hidden><div style="margin-top:12px;display:flex;gap:6px"><button class="btn ghost sm" data-a="logo">Upload logo</button><button class="btn ghost sm" data-a="rlogo">Remove</button></div>` : ''}</div>
 <div style="flex:1;width:100%"><div class="two3"><div><label>School name</label><input id="b_school" maxlength="80" value="${esc(br.school_name)}" ${dis}></div><div><label>Short name <small class="mute">· top bar</small></label><input id="b_short" maxlength="12" value="${esc(br.short_name)}" ${dis}></div><div><label>Council or office</label><input id="b_council" maxlength="60" value="${esc(br.council_name)}" ${dis}></div></div>${ad ? '<br><button class="btn" data-a="sbrand">Save branding</button> <small class="mute" style="margin-left:8px">PNG, JPG, SVG or WebP. Resized automatically.</small>' : '<p class="mute" style="margin-top:12px">Only admins can change branding.</p>'}</div></div></div><div class="card panel"><h3>Your account</h3><div class="kv"><span>Name</span><b>${esc(me.name || '—')}</b></div><div class="kv"><span>Email</span><b>${esc(me.email)}</b></div><div class="kv"><span>Role</span><b>${esc(me.role)}</b></div>${me.pending ? `<div class="kv"><span>Pending email</span><b>${esc(me.pending)}</b></div>` : ''}<br><button class="btn ghost" data-a="outall">${I('logout')} Sign out of all devices</button></div>
 <div class="card panel"><h3>Change email</h3>${me.pending ? `<div class="ntc warn" style="margin:0 0 14px"><b>Waiting for confirmation</b><br>A link was sent to ${esc(me.pending)}. Your sign-in email stays ${esc(me.email)} until you open it. If a link also reached your current inbox, open that one too.<br><button class="btn ghost sm" data-a="rsem">Resend email</button></div>` : ''}<p class="mute" style="font-size:.9rem">We email a confirmation link. Your sign-in email only changes after you open it, so use an address you can read.</p><label>New email</label><input id="ne" type="email" autocomplete="email">${recovery ? '' : '<label>Current password</label><input id="ec" type="password" autocomplete="current-password">'}<br><button class="btn" data-a="chem">Update email</button>${mbox('em')}</div>
 <div class="card panel" style="grid-column:1/-1"><h3>Change password</h3>${recovery ? '<div class="ntc warn" style="margin:0 0 14px">You opened a password-reset link, so you can choose a new password without entering the old one.</div>' : ''}<div class="two3">${recovery ? '' : '<div><label>Current password</label><input id="cp" type="password" autocomplete="current-password"></div>'}<div><label>New password <small class="mute">&middot; 8+ characters</small></label><input id="np" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input id="np2" type="password" autocomplete="new-password"></div></div><br><button class="btn" data-a="chpw">Update password</button>${mbox('pw')}</div></div>`;
