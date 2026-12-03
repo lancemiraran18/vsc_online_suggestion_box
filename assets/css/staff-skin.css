@@ -528,3 +528,34 @@ body.adm .who * {
 :root[data-theme=dark] body.adm .side {
   background: #151316;
 }
+
+/* ===== Login layout safeguards =====
+   Keeps the sign-in card centred and the logo sized correctly even if admin.css fails to load. */
+body.adm .lg {
+  display: grid;
+  place-items: center;
+}
+
+body.adm .lgc .mk {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+body.adm .lgc .mk.has {
+  background: #fff;
+}
+
+body.adm .lgc .mk img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+body.adm .lgc .mk svg {
+  width: 24px;
+  height: 24px;
+}
