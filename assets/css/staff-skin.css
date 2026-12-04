@@ -346,12 +346,6 @@ body.adm .kpis .kpi:nth-child(4) {
   transform: rotate(.4deg);
 }
 
-body.adm .bars i {
-  background: var(--pri);
-  border: 2px solid var(--edge);
-  border-radius: 6px 6px 0 0;
-}
-
 body.adm .hb span {
   border: 2px solid var(--edge);
   height: 12px;
