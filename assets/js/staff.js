@@ -171,10 +171,12 @@ else
 document.querySelectorAll('.nv').forEach(b => b.onclick = () => go(b.dataset.v));
 
 function go(v) { if (v != view)
-    MSG = {}; SHOWN = 30; view = v; uedit = null; uimg = undefined; $('vt').textContent = TITLES[v]; $('xp').hidden = v != 'inbox'; render(); nav(); scrollTo(0, 0); }
+    MSG = {}; SHOWN = 30; window.TREND && TREND.reset(); view = v; uedit = null; uimg = undefined; $('vt').textContent = TITLES[v]; $('xp').hidden = v != 'inbox'; render(); nav(); scrollTo(0, 0); }
 
 function render() { if (view == 'updates')
-    return upd(); $('view').innerHTML = ({ overview: ovw, inbox, themes: themesView, account: acct })[view](); }
+    return upd(); $('view').innerHTML = ({ overview: ovw, inbox, themes: themesView, account: acct })[view]();
+    if (view == 'overview' && window.TREND)
+        TREND.mount($('trend'), rows, { open: openD2 }); }
 
 const kpi = (l, v, s = '') => `<div class="card kpi"><small>${l}</small><b>${v}</b><small>${s || '&nbsp;'}</small></div>`;
 const od = r => r.status == 'Received' && Date.now() - new Date(r.created_at) > 3 * 864e5;
@@ -182,12 +184,12 @@ const li = r => `<div class="li" role="button" tabindex="0" data-id="${r.id}"><s
 
 function ovw() {
     const n = rows.length, by = s => rows.filter(r => r.status == s).length, res = by('Resolved'), done = rows.filter(r => r.resolved_at), avg = done.length ? done.reduce((a, r) => a + (new Date(r.resolved_at) - new Date(r.created_at)), 0) / done.length / 864e5 : null;
-    const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return { d, n: rows.filter(r => new Date(r.created_at).toDateString() == d.toDateString()).length }; }), mx = Math.max(1, ...days.map(x => x.n));
     const cats = CATS.map(c => [c, rows.filter(r => r.category == c).length]).sort((a, b) => b[1] - a[1]), att = rows.filter(r => r.status == 'Received').sort((a, b) => (b.priority == 'High') - (a.priority == 'High') || new Date(a.created_at) - new Date(b.created_at)).slice(0, 5);
     return `<div class="kpis">${kpi('Total received', n, 'all time')}${kpi('Awaiting review', by('Received'), rows.filter(od).length + ' overdue (3+ days)')}${kpi('In progress', by('Under Review') + by('In Progress'))}${kpi('Resolution rate', n ? Math.round(res / n * 100) + '%' : '—', avg == null ? '' : 'avg ' + avg.toFixed(1) + ' days to resolve')}</div>
-<div class="g2"><div class="card panel"><h3>Submissions, last 14 days</h3><div class="bars">${days.map(x => `<i style="height:${x.n / mx * 100}%" title="${x.d.toLocaleDateString()}: ${x.n}"></i>`).join('')}</div><div class="axis"><span>${days[0].d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span><span>Today</span></div></div>
-<div class="card panel"><h3>By status</h3><div class="seg">${ST.map(s => by(s) ? `<i style="flex:${by(s)};background:${COL[s]}"></i>` : '').join('') || '<i style="flex:1;background:var(--line)"></i>'}</div><div class="lg2">${ST.map(s => `<span><b style="background:${COL[s]}"></b>${s} · ${by(s)}</span>`).join('')}</div></div></div>
-<div class="g2" style="grid-template-columns:1fr 1fr"><div class="card panel"><h3>By category</h3>${cats.map(([c, k]) => `<div class="hb"><em>${c}</em><span><i style="width:${k / (cats[0][1] || 1) * 100}%"></i></span><b>${k}</b></div>`).join('')}</div>
+<div class="card panel trend" id="trend"></div>
+<div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card panel"><h3>By status</h3><div class="seg">${ST.map(s => by(s) ? `<i style="flex:${by(s)};background:${COL[s]}"></i>` : '').join('') || '<i style="flex:1;background:var(--line)"></i>'}</div><div class="lg2">${ST.map(s => `<span><b style="background:${COL[s]}"></b>${s} · ${by(s)}</span>`).join('')}</div></div>
+<div class="card panel"><h3>By category</h3>${cats.map(([c, k]) => `<div class="hb"><em>${c}</em><span><i style="width:${k / (cats[0][1] || 1) * 100}%"></i></span><b>${k}</b></div>`).join('')}</div>
 <div class="card panel"><h3>Needs attention</h3>${att.length ? att.map(li).join('') : '<div class="empty">Nothing waiting. Nice work.</div>'}</div></div>`;
 }
 
