@@ -179,14 +179,14 @@
             <div class="tr-area ${animate && !reduce() ? 'anim' : ''}">
                 <div class="tr-grid">
                     ${[0, 1, 2].map(i => `<div class="tr-gl" style="bottom:${i * 50}%"><span>${mx * i / 2}</span></div>`).join('')}
-                    ${total ? `<div class="tr-avgl" style="bottom:${avg / mx * 100}%"><span>avg ${avg.toFixed(1)}</span></div>` : ''}
+                    ${total ? `<div class="tr-avgl" style="bottom:${avg / mx * 100}%"></div>` : ''}
                 </div>
                 <div class="tr-bars ${dir ? 'slide-' + dir : ''}" role="group" aria-label="Submissions per ${UNIT[S.g]}">
                     ${win.map((b, i) => {
                         const n = b.rows.length, on = b.s.getTime() === S.sel;
                         return `<button type="button" class="tr-bar ${on ? 'on' : ''} ${n ? '' : 'zero'}" style="--i:${i};--h:${n / mx * 100}%" data-i="${i}" aria-pressed="${on}" aria-label="${longLabel(b)}: ${plural(n, 'submission')}">
                             <span class="tr-col"><span class="tr-stack">${segs(b).map(([k, c, col]) => `<i class="tr-seg" data-k="${k}" style="flex:${c};background:${col}"></i>`).join('')}</span></span>
-                            <span class="tr-x ${(win.length - 1 - i) % step ? 'h' : ''}">${label(b, i)}</span>
+                            <span class="tr-x ${(win.length - 1 - i) % step ? 'h' : ''}"><i>${label(b, i)}</i></span>
                         </button>`;
                     }).join('')}
                 </div>
@@ -195,7 +195,7 @@
             </div>
             <div class="tr-foot">
                 <div class="tr-seg2" role="group" aria-label="Colour bars by">${seg2('mode', [['total', 'Total'], ['status', 'Status'], ['type', 'Type']], S.mode)}</div>
-                <div class="tr-legend">${legend.length ? legend.map(([k, c]) => `<span class="tr-lg" data-k="${k}"><i style="background:${c}"></i>${k}</span>`).join('') : '<span class="tr-lg plain"><u></u>Line shows the average</span>'}</div>
+                <div class="tr-legend">${legend.map(([k, c]) => `<span class="tr-lg" data-k="${k}"><i style="background:${c}"></i>${k}</span>`).join('')}<span class="tr-lg plain"><u></u>Average ${avg.toFixed(1)} per ${UNIT[S.g]}</span></div>
             </div>
             <div class="tr-detail" aria-live="polite">${detailHtml()}</div>`;
         el.querySelectorAll('.tr-num').forEach(n => countUp(n, +n.dataset.to, +n.dataset.dec));
