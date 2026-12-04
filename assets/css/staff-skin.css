@@ -572,3 +572,25 @@ body.adm .lgc .mk svg {
     text-overflow: ellipsis;
   }
 }
+
+/* ===== Phone polish ===== */
+@media (max-width: 720px) {
+  /* the seasonal ribbon would sit on top of the page text while scrolling */
+  body.adm #season-banner {
+    display: none;
+  }
+
+  /* tab badge sits at the corner of its icon instead of covering it */
+  body.adm .nv em {
+    top: 0;
+    right: auto;
+    left: calc(50% + 4px);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    font-size: .62rem;
+    line-height: 1;
+  }
+}
