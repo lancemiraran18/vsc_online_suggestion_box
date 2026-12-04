@@ -196,18 +196,6 @@
   opacity: .75;
 }
 
-.tr-avgl span {
-  position: absolute;
-  right: 0;
-  top: -1.6em;
-  padding: 1px 9px;
-  border-radius: 99px;
-  background: var(--pri);
-  color: var(--bg);
-  font-size: .7rem;
-  font-weight: 800;
-}
-
 .tr-bars {
   position: relative;
   z-index: 1;
@@ -270,13 +258,21 @@
 }
 
 .tr-x {
-  display: grid;
-  place-items: center;
+  position: relative;
   height: 30px;
   color: var(--mute);
   font-size: .7rem;
   font-weight: 700;
+}
+
+/* the label is positioned on its own, so a wide label never changes the bar's width */
+.tr-x i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-style: normal;
   white-space: nowrap;
+  transform: translate(-50%, -50%);
 }
 
 .tr-x.h {
@@ -552,9 +548,10 @@
 }
 
 .tr-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: 0 10px;
   width: 100%;
   padding: 9px 10px;
   border: 2px solid transparent;
@@ -661,7 +658,48 @@
   .tr-area { --ph: 140px; margin-left: 30px; }
   .tr-gl span { left: -30px; width: 24px; }
   .tr-tip { min-width: 160px; max-width: 200px; }
-  .tr-bar:first-child .tr-x { justify-items: start; }
-  .tr-bar:last-child .tr-x { justify-items: end; }
+  .tr-bar:first-child .tr-x i { left: 0; transform: translateY(-50%); }
+  .tr-bar:last-child .tr-x i { left: auto; right: 0; transform: translateY(-50%); }
   .tr-st b { font-size: 1.35rem; }
+}
+
+/* ---- details rows: dot lines up with the title ---- */
+.tr-row i {
+  align-self: start;
+  margin-top: .4em;
+}
+
+/* ---- date field: keep its text centred (iPhone Safari draws it at the top otherwise) ---- */
+.tr-jump input {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 34px;
+}
+
+.tr-jump input::-webkit-date-and-time-value {
+  margin: 0;
+  min-height: 0;
+  text-align: left;
+  line-height: 34px;
+}
+
+.tr-jump input::-webkit-datetime-edit {
+  padding: 0;
+  line-height: 34px;
+}
+
+/* ---- phones: details rows stack so nothing pokes out of the panel ---- */
+@media (max-width: 560px) {
+  .tr-detail { padding: 12px; }
+  .tr-row { grid-template-columns: 10px minmax(0, 1fr); padding: 9px 8px; }
+  .tr-row b { white-space: normal; overflow-wrap: anywhere; }
+  .tr-row em {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 5px;
+    padding: 1px 8px;
+    border: 1.5px solid currentColor;
+    border-radius: 6px;
+  }
 }
