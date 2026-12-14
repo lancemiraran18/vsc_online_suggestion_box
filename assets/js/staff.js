@@ -25,7 +25,7 @@ const TPL = { 'Thank you': 'Thank you for sharing this with us. We have received
 const IMG = { test: s => MEDIA.ok(s) };
 let U = [], uedit = null, uimg, pimg, pend, rows = [], me = {}, view = 'overview', F = { q: '', s: '', c: '', k: '', o: 'new' }, cur = null, tt;
 const ago = d => { const s = (Date.now() - new Date(d)) / 1e3; return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + 'm ago' : s < 86400 ? Math.floor(s / 3600) + 'h ago' : s < 604800 ? Math.floor(s / 86400) + 'd ago' : new Date(d).toLocaleDateString(); };
-const bd = s => `<span class="badge ${s.replace(/ /g, '')}">${s}</span>`, toast = (m, ms = 3000) => { clearTimeout(tt); document.querySelectorAll('.toast').forEach(t => t.remove()); const l = $('live'); if (l) {
+const bd = s => `<span class="badge ${esc(String(s)).replace(/ /g, '')}">${esc(String(s))}</span>`, toast = (m, ms = 3000) => { clearTimeout(tt); document.querySelectorAll('.toast').forEach(t => t.remove()); const l = $('live'); if (l) {
     l.textContent = '';
     setTimeout(() => { l.textContent = m; }, 40);
 } const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('aria-hidden', 'true'); t.textContent = m; document.body.append(t); tt = setTimeout(() => t.remove(), ms); };
@@ -71,8 +71,16 @@ $('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 $('rf').onclick = async () => { await load(); if (view == 'updates')
     upd(); toast('Refreshed'); };
 
+/* the exact columns this desk needs: it never asks for "everything", so private columns are never sent to the browser */
+const COLS = {
+    submissions: 'id,ref,kind,category,title,body,status,priority,sensitive,response,notes,decline_reason,replies_open,unread_staff,created_at,updated_at,resolved_at',
+    messages: 'id,submission_id,sender,body,image,created_at',
+    events: 'submission_id,kind,detail,actor,created_at',
+    updates: 'id,title,body,category,outcome,action_date,image,published,pinned,created_at,updated_at'
+};
+
 async function fetchAll() { const out = [], step = 1000; for (let from = 0;; from += step) {
-    const { data, error } = await sb.from('submissions').select('*').order('created_at', { ascending: false }).order('id').range(from, from + step - 1);
+    const { data, error } = await sb.from('submissions').select(COLS.submissions).order('created_at', { ascending: false }).order('id').range(from, from + step - 1);
     if (error)
         return null;
     out.push(...(data || []));
@@ -180,7 +188,7 @@ function render() { if (view == 'updates')
 
 const kpi = (l, v, s = '') => `<div class="card kpi"><small>${l}</small><b>${v}</b><small>${s || '&nbsp;'}</small></div>`;
 const od = r => r.status == 'Received' && Date.now() - new Date(r.created_at) > 3 * 864e5;
-const li = r => `<div class="li" role="button" tabindex="0" data-id="${r.id}"><span class="dot ${r.priority || 'Normal'}" title="${r.priority || 'Normal'} priority"></span><div><h4>${esc(r.title)}${r.sensitive ? I('lock') : ''}</h4><small>${esc(r.kind)} · <span class="cin">${esc(r.category)} · </span>${ago(r.created_at)}${od(r) ? ' · <span class="late">Overdue</span>' : ''}${r.unread_staff ? ' · <span class="late" style="color:var(--pri)">New reply</span>' : ''}</small></div><span class="c-cat mute">${esc(r.category)}</span><span>${bd(r.status)}</span><code class="c-ref">${r.ref}</code></div>`;
+const li = r => `<div class="li" role="button" tabindex="0" data-id="${esc(r.id)}"><span class="dot ${r.priority || 'Normal'}" title="${r.priority || 'Normal'} priority"></span><div><h4>${esc(r.title)}${r.sensitive ? I('lock') : ''}</h4><small>${esc(r.kind)} · <span class="cin">${esc(r.category)} · </span>${ago(r.created_at)}${od(r) ? ' · <span class="late">Overdue</span>' : ''}${r.unread_staff ? ' · <span class="late" style="color:var(--pri)">New reply</span>' : ''}</small></div><span class="c-cat mute">${esc(r.category)}</span><span>${bd(r.status)}</span><code class="c-ref">${esc(r.ref)}</code></div>`;
 
 function ovw() {
     const n = rows.length, by = s => rows.filter(r => r.status == s).length, res = by('Resolved'), done = rows.filter(r => r.resolved_at), avg = done.length ? done.reduce((a, r) => a + (new Date(r.resolved_at) - new Date(r.created_at)), 0) / done.length / 864e5 : null;
@@ -254,7 +262,7 @@ $('view').addEventListener('click', async (e) => {
     if (a)
         act(a.dataset.a, a);
 });
-$('xp').onclick = () => { const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"', t = [['ref', 'type', 'category', 'title', 'message', 'status', 'priority', 'received', 'reply'].join(',')].concat(flt().map(r => [r.ref, r.kind, r.category, r.title, r.body, r.status, r.priority || 'Normal', r.created_at, r.response].map(q).join(','))).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/csv' })); a.download = 'suggestions-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); toast('Exported ' + flt().length + ' rows'); };
+$('xp').onclick = () => { const q = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }, t = [['ref', 'type', 'category', 'title', 'message', 'status', 'priority', 'received', 'reply'].join(',')].concat(flt().map(r => [r.ref, r.kind, r.category, r.title, r.body, r.status, r.priority || 'Normal', r.created_at, r.response].map(q).join(','))).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/csv' })); a.download = 'suggestions-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); toast('Exported ' + flt().length + ' rows'); };
 
 async function openD(id) { try {
     await openD2(id);
@@ -286,7 +294,7 @@ async function openD2(id) {
         return;
     cur = { ...r };
     pimg = null;
-    $('dbody').innerHTML = `<div class="dgh"><div style="display:flex;align-items:center;gap:8px"><code>${r.ref}</code><button class="ib sm" data-a="copy" aria-label="Copy code">${I('copy')}</button><span class="ud" id="ud" hidden>Unsaved changes</span></div><button class="ib" data-a="close" aria-label="Close">${I('x')}</button></div>
+    $('dbody').innerHTML = `<div class="dgh"><div style="display:flex;align-items:center;gap:8px"><code>${esc(r.ref)}</code><button class="ib sm" data-a="copy" aria-label="Copy code">${I('copy')}</button><span class="ud" id="ud" hidden>Unsaved changes</span></div><button class="ib" data-a="close" aria-label="Close">${I('x')}</button></div>
 <div class="dgb"><div style="display:flex;gap:6px;flex-wrap:wrap">${bd(r.status)}<span class="badge">${esc(r.kind)}</span><span class="badge">${esc(r.category)}</span></div>
 <h2 style="margin:12px 0 4px;font-size:1.55rem">${esc(r.title)}</h2><p class="mute" style="font-size:.84rem">Received ${new Date(r.created_at).toLocaleString()} · Updated ${ago(r.updated_at || r.created_at)}</p><blockquote>${esc(r.body)}</blockquote>
 <label id="stl">Status</label><div class="pills" id="pl" role="group" aria-labelledby="stl">${ST.map(s => `<button type="button" data-st="${s}" class="${s == r.status ? 'on' : ''}" aria-pressed="${s == r.status}">${s}</button>`).join('')}</div>
@@ -314,13 +322,14 @@ async function openD2(id) {
 }
 
 async function loadThread(id) {
-    const [m, e] = await Promise.all([sb.from('messages').select('*').eq('submission_id', id).order('created_at', { ascending: true }), sb.from('events').select('*').eq('submission_id', id).order('created_at', { ascending: false })]);
+    const [m, e] = await Promise.all([sb.from('messages').select(COLS.messages).eq('submission_id', id).order('created_at', { ascending: true }), sb.from('events').select(COLS.events).eq('submission_id', id).order('created_at', { ascending: false })]);
     if (!cur || cur.id != id || !$('cht'))
         return;
     const L = { received: 'Received', status: 'Status', photo: 'Photo sent', message: 'Message sent', student_reply: 'Student replied' };
-    $('cht').innerHTML = (m.data || []).map(x => `<div class="b ${x.sender == 'staff' ? 'me' : ''}"><span>${x.sender == 'staff' ? 'Council' : 'Student'} · ${new Date(x.created_at).toLocaleString()}</span>${x.body ? `<p>${esc(x.body)}</p>` : ''}${x.image && IMG.test(x.image) ? `<img src="${x.image}" alt="Photo proof" loading="lazy" decoding="async">` : ''}</div>`).join('') || '<p class="mute">No messages yet. Send an update or photo proof; the student sees it when they track their code.</p>';
+    $('cht').innerHTML = (m.data || []).map(x => `<div class="b ${x.sender == 'staff' ? 'me' : ''}"><span>${x.sender == 'staff' ? 'Council' : 'Student'} · ${new Date(x.created_at).toLocaleString()}</span>${x.body ? `<p>${esc(x.body)}</p>` : ''}${MEDIA.img(x.image, 'Photo proof')}</div>`).join('') || '<p class="mute">No messages yet. Send an update or photo proof; the student sees it when they track their code.</p>';
     $('cht').scrollTop = $('cht').scrollHeight;
-    $('act').innerHTML = (e.data || []).map(x => `<li><b>${L[x.kind] || x.kind}${x.kind == 'status' ? ' → ' + esc(x.detail) : ''}</b>${x.actor ? ' · ' + esc(x.actor) : ''} · ${ago(x.created_at)}</li>`).join('') || '<li>No activity yet.</li>';
+    MEDIA.resolveStaff(sb, $('cht'));
+    $('act').innerHTML = (e.data || []).map(x => `<li><b>${esc(L[x.kind] || x.kind)}${x.kind == 'status' ? ' → ' + esc(x.detail) : ''}</b>${x.actor ? ' · ' + esc(x.actor) : ''} · ${ago(x.created_at)}</li>`).join('') || '<li>No activity yet.</li>';
 }
 
 $('dlg').addEventListener('change', async (e) => {
@@ -443,7 +452,7 @@ async function act(a, el) {
         try {
             let img = null, fell = false;
             if (pimg) {
-                const up = await MEDIA.upload(sb, pimg, 'proofs/' + cur.id);
+                const up = await MEDIA.uploadPrivate(sb, pimg, String(cur.id));
                 img = up.url;
                 fell = !up.stored;
             }
@@ -456,7 +465,7 @@ async function act(a, el) {
                 $('pv').innerHTML = '';
                 markDirty();
             }
-            toast(fell ? 'Message sent. The photo was kept inline; run supabase_update_7.sql for faster photo storage.' : 'Message sent', fell ? 6500 : 3000);
+            toast(fell ? 'Message sent. The photo was saved inside the message because the private bucket is not ready; run supabase_update_11_private_proofs.sql.' : 'Message sent', fell ? 6500 : 3000);
             FX.plane(el);
             await loadThread(cur.id);
             const last = $('cht') && $('cht').lastElementChild;
@@ -528,6 +537,10 @@ async function act(a, el) {
         pend = null;
         return $('lp').innerHTML = '<span>' + esc((v('b_short')[0] || 'V').toUpperCase()) + '</span>';
     }
+    if (a == 'sec_proofs')
+        return guard(el, secureProofs);
+    if (a == 'sec_log')
+        return guard(el, showLog);
     if (a == 'tpick')
         return THEME.choose(el.dataset.t);
     if (a == 'tfull')
@@ -585,7 +598,7 @@ async function doMigrate() {
     try {
         const { data } = await sb.from('messages').select('id,image').like('image', 'data:%').limit(200);
         for (const m of data || []) {
-            const up = await MEDIA.upload(sb, m.image, 'proofs/migrated');
+            const up = await MEDIA.uploadPrivate(sb, m.image, 'migrated');
             if (!up.stored)
                 break;
             const r = await sb.from('messages').update({ image: up.url }).eq('id', m.id).select('id');
@@ -598,7 +611,7 @@ async function doMigrate() {
     renderUpd();
 }
 
-async function upd() { $('view').innerHTML = '<div class="card panel"><div class="empty">Loading…</div></div>'; const { data } = await sb.from('updates').select('*').order('created_at', { ascending: false }); if (view != 'updates')
+async function upd() { $('view').innerHTML = '<div class="card panel"><div class="empty">Loading…</div></div>'; const { data } = await sb.from('updates').select(COLS.updates).order('created_at', { ascending: false }); if (view != 'updates')
     return; U = data || []; renderUpd(); }
 
 function renderUpd() {
@@ -613,13 +626,58 @@ function renderUpd() {
 <div class="card panel"><h3>All updates</h3>${legacyBanner()}${U.map(u => `<div class="ur">${u.image && IMG.test(u.image) ? `<img class="th" src="${u.image}" alt="">` : ''}<div style="flex:1;min-width:0"><b>${esc(u.title)}</b>${u.pinned ? ' <span class="badge">Pinned</span>' : ''}<p class="mute">${esc(u.body.slice(0, 110))}${u.body.length > 110 ? '…' : ''}</p><small class="mute">${esc(u.category || 'General')} · ${esc(u.outcome || 'Implemented')} · ${u.published ? 'Visible' : 'Hidden'} · ${ago(u.created_at)}</small></div><div class="ua"><button class="ib sm" data-a="uedit" data-id="${u.id}" aria-label="Edit">${I('pen')}</button><button class="btn ghost sm" data-a="tgl" data-id="${u.id}" data-p="${u.published}">${u.published ? 'Hide' : 'Show'}</button><button class="ib sm" data-a="udel" data-id="${u.id}" aria-label="Delete">${I('trash')}</button></div></div>`).join('') || '<div class="empty">No updates yet.</div>'}</div></div>`;
 }
 
+const securityCard = isAdmin => !isAdmin ? '' : `<div class="card panel" style="grid-column:1/-1"><h3>Security</h3>
+    <p class="mute" style="margin:6px 0 12px">Admin tools. Old proof photos that were saved in a public place can be moved to the private bucket, and the log lists recent changes to messages, announcements, settings and accounts.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn ghost" data-a="sec_proofs">Make old proof photos private</button><button class="btn ghost" data-a="sec_log">Show recent activity</button></div>
+    <div id="seclog"></div></div>`;
+
+async function secureProofs() {
+    let moved = 0, failed = 0;
+    for (const kind of ['data', 'public']) {
+        const { data, error } = await sb.from('messages').select('id,image').like('image', kind == 'data' ? 'data:%' : '%/storage/v1/object/public/media/proofs/%').limit(500);
+        if (error)
+            return toast('Could not read the messages: ' + error.message, 6000);
+        for (const m of data || []) {
+            try {
+                const blob = await (await fetch(m.image)).blob();
+                const dataUrl = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
+                const up = await MEDIA.uploadPrivate(sb, dataUrl, 'migrated');
+                if (!up.stored)
+                    return toast('The private bucket is not ready. Run supabase_update_11_private_proofs.sql first.', 7000);
+                const r = await sb.from('messages').update({ image: up.url }).eq('id', m.id).select('id');
+                if (!r.data || !r.data.length) {
+                    failed++;
+                    continue;
+                }
+                moved++;
+                if (kind == 'public') {
+                    const path = m.image.split('/object/public/media/')[1];
+                    if (path)
+                        await sb.storage.from('media').remove([path]);
+                }
+            }
+            catch (e) {
+                failed++;
+            }
+        }
+    }
+    toast(moved ? 'Moved ' + moved + ' photo' + (moved > 1 ? 's' : '') + ' to private storage' + (failed ? ', ' + failed + ' could not be moved' : '') : (failed ? failed + ' photos could not be moved' : 'No public proof photos were found.'), 6000);
+}
+
+async function showLog() {
+    const { data, error } = await sb.from('audit_log').select('at,actor_email,action,target,detail').order('at', { ascending: false }).limit(40);
+    if (error)
+        return toast('The audit log is not set up yet. Run supabase_update_10_limits_and_audit.sql.', 6000);
+    $('seclog').innerHTML = (data || []).length ? '<div class="seclist">' + data.map(x => `<div class="secrow"><b>${esc(x.action)}</b><span>${esc(x.target || '')}</span><small>${esc(x.actor_email || 'system')} / ${esc(x.detail ? JSON.stringify(x.detail).slice(0, 110) : '')} / ${new Date(x.at).toLocaleString()}</small></div>`).join('') + '</div>' : '<p class="mute">Nothing has been recorded yet.</p>';
+}
+
 const themesView = () => THEME.panel
     ? `<div class="g2" style="grid-template-columns:1fr">${THEME.panel(me.role == 'admin')}</div>`
     : '<div class="card panel"><div class="empty">The theme scripts are missing. Upload themes.js, seasons.js and theme-studio.js.</div></div>';
 const acct = () => {
     pend = undefined;
     const br = BRAND.get(), ad = me.role == 'admin', dis = ad ? '' : 'disabled';
-    return `<div class="g2" style="grid-template-columns:1fr 1fr"><div class="card panel" style="grid-column:1/-1"><h3>School branding</h3><div class="brand"><div><div class="lp" id="lp">${br.logo ? `<img src="${esc(br.logo)}" alt="">` : `<span>${esc((br.short_name[0] || 'V').toUpperCase())}</span>`}</div>${ad ? `<input type="file" id="lgf" accept="image/*" hidden><div style="margin-top:12px;display:flex;gap:6px"><button class="btn ghost sm" data-a="logo">Upload logo</button><button class="btn ghost sm" data-a="rlogo">Remove</button></div>` : ''}</div>
+    return `<div class="g2" style="grid-template-columns:1fr 1fr">${securityCard(ad)}<div class="card panel" style="grid-column:1/-1"><h3>School branding</h3><div class="brand"><div><div class="lp" id="lp">${br.logo ? `<img src="${esc(br.logo)}" alt="">` : `<span>${esc((br.short_name[0] || 'V').toUpperCase())}</span>`}</div>${ad ? `<input type="file" id="lgf" accept="image/*" hidden><div style="margin-top:12px;display:flex;gap:6px"><button class="btn ghost sm" data-a="logo">Upload logo</button><button class="btn ghost sm" data-a="rlogo">Remove</button></div>` : ''}</div>
 <div style="flex:1;width:100%"><div class="two3"><div><label>School name</label><input id="b_school" maxlength="80" value="${esc(br.school_name)}" ${dis}></div><div><label>Short name <small class="mute">· top bar</small></label><input id="b_short" maxlength="12" value="${esc(br.short_name)}" ${dis}></div><div><label>Council or office</label><input id="b_council" maxlength="60" value="${esc(br.council_name)}" ${dis}></div></div>${ad ? '<br><button class="btn" data-a="sbrand">Save branding</button> <small class="mute" style="margin-left:8px">PNG, JPG, SVG or WebP. Resized automatically.</small>' : '<p class="mute" style="margin-top:12px">Only admins can change branding.</p>'}</div></div></div><div class="card panel"><h3>Your account</h3><div class="kv"><span>Name</span><b>${esc(me.name || '—')}</b></div><div class="kv"><span>Email</span><b>${esc(me.email)}</b></div><div class="kv"><span>Role</span><b>${esc(me.role)}</b></div>${me.pending ? `<div class="kv"><span>Pending email</span><b>${esc(me.pending)}</b></div>` : ''}<br><button class="btn ghost" data-a="outall">${I('logout')} Sign out of all devices</button></div>
 <div class="card panel"><h3>Change email</h3>${me.pending ? `<div class="ntc warn" style="margin:0 0 14px"><b>Waiting for confirmation</b><br>A link was sent to ${esc(me.pending)}. Your sign-in email stays ${esc(me.email)} until you open it. If a link also reached your current inbox, open that one too.<br><button class="btn ghost sm" data-a="rsem">Resend email</button></div>` : ''}<p class="mute" style="font-size:.9rem">We email a confirmation link. Your sign-in email only changes after you open it, so use an address you can read.</p><label>New email</label><input id="ne" type="email" autocomplete="email">${recovery ? '' : '<label>Current password</label><input id="ec" type="password" autocomplete="current-password">'}<br><button class="btn" data-a="chem">Update email</button>${mbox('em')}</div>
 <div class="card panel" style="grid-column:1/-1"><h3>Change password</h3>${recovery ? '<div class="ntc warn" style="margin:0 0 14px">You opened a password-reset link, so you can choose a new password without entering the old one.</div>' : ''}<div class="two3">${recovery ? '' : '<div><label>Current password</label><input id="cp" type="password" autocomplete="current-password"></div>'}<div><label>New password <small class="mute">&middot; 8+ characters</small></label><input id="np" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input id="np2" type="password" autocomplete="new-password"></div></div><br><button class="btn" data-a="chpw">Update password</button>${mbox('pw')}</div></div>`;

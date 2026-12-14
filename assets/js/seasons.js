@@ -14,6 +14,14 @@
     };
     const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rnd = Math.random;
+
+    /* a picture that cannot load (offline, blocked network) is simply removed.
+       Done here, not with inline onerror attributes, because the Content-Security-Policy blocks inline handlers. */
+    document.addEventListener('error', e => {
+        const t = e.target;
+        if (t && t.tagName === 'IMG' && t.dataset.fallback)
+            (t.dataset.fallback === 'parent' ? t.parentNode : t).remove();
+    }, true);
     let picked = 'classic', lastKey = '';
 
     function clear() {
@@ -77,10 +85,10 @@
                 const o = document.createElement('div');
                 o.id = 'season-orn';
                 o.setAttribute('aria-hidden', 'true');
-                o.innerHTML = ORN[t.orn] || `<img src="${t.orn}" alt="" onerror="this.parentNode.remove()">`;
+                o.innerHTML = ORN[t.orn] || `<img src="${t.orn}" alt="" data-fallback="parent">`;
                 document.body.append(o);
             }
-            document.querySelector('.hero .badge')?.insertAdjacentHTML('afterend', `<span class="sgreet"><img src="${t.stk}" alt="" onerror="this.remove()">${t.greet}</span>`);
+            document.querySelector('.hero .badge')?.insertAdjacentHTML('afterend', `<span class="sgreet"><img src="${t.stk}" alt="" data-fallback="self">${t.greet}</span>`);
             document.querySelector('footer')?.insertAdjacentHTML('afterend', '<p class="scredit">Seasonal artwork: Twemoji (CC-BY 4.0) and Phosphor Icons (MIT), loaded from jsDelivr and Iconify.</p>');
         }
         if (fx !== false && (!admin || preview)) particles(t);
@@ -99,7 +107,7 @@
             const s = document.createElement('i'), a = rnd() * Math.PI * 2, d = 60 + rnd() * 110;
             const g = glyphs[i % glyphs.length];
             if (/^https?:/.test(g))
-                s.innerHTML = `<img src="${g}" alt="" width="${18 + Math.round(rnd() * 14)}" onerror="this.remove()">`;
+                s.innerHTML = `<img src="${g}" alt="" width="${18 + Math.round(rnd() * 14)}" data-fallback="self">`;
             else
                 s.textContent = g;
             s.style.cssText = `position:${h.pos};left:${x - h.r.left}px;top:${y - h.r.top}px;z-index:9999;pointer-events:none;font-style:normal;font-size:${14 + rnd() * 14}px`;
@@ -131,6 +139,6 @@
         return new Promise(done => setTimeout(done, 540));
     }
 
-    window.THEME = { list: THEMES, apply, applied: () => picked, ornHtml: t => (t.orn ? ORN[t.orn] || `<img src="${t.orn}" alt="" onerror="this.remove()">` : ''), art: () => THEMES[picked].parts || [IC('star-fill', '#f5c542'), IC('circle-fill', '#2a3dff'), IC('triangle-fill', '#ff6b9a')] };
+    window.THEME = { list: THEMES, apply, applied: () => picked, ornHtml: t => (t.orn ? ORN[t.orn] || `<img src="${t.orn}" alt="" data-fallback="self">` : ''), art: () => THEMES[picked].parts || [IC('star-fill', '#f5c542'), IC('circle-fill', '#2a3dff'), IC('triangle-fill', '#ff6b9a')] };
     window.FX = { pop, plane, crumple };
 })();

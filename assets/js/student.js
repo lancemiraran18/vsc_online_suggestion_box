@@ -126,19 +126,22 @@ $('f').onsubmit = async (e) => {
     b.innerHTML = '<span class="sp"></span> Sending…';
     const { data, error } = await sb.rpc('submit_suggestion', { p_kind: kind, p_category: $('cat').value, p_title: $('title').value.trim(), p_body: $('body').value.trim(), p_device: dev });
     b.textContent = 'Submit';
-    if (error) {
+    /* never trust the reply blindly: accept a plain code or {ref}, treat {error} as a failure, and use only a code that looks like one */
+    const ref = typeof data === 'string' ? data : data && data.ref;
+    const fail = error || (data && data.error ? { message: String(data.error) } : null) || (/^[A-Z0-9-]{6,32}$/.test(String(ref || '')) ? null : { message: 'failed' });
+    if (fail) {
+        const error = fail;
         if (/limit/.test(error.message))
             setUsed(LIM);
         quota();
-        return toast(error.message == 'setup' ? 'Not connected to Supabase yet — see assets/config.js' : /limit/.test(error.message) ? "You've reached today's limit of 3 messages." : 'Could not send. Please check your entries and try again.');
+        return toast(error.message == 'setup' ? 'Not connected to Supabase yet — see assets/config.js' : /too_many/.test(error.message) ? 'Too many messages are coming from this network right now. Please try again in a little while.' : /limit/.test(error.message) ? "You've reached today's limit of 3 messages." : 'Could not send. Please check your entries and try again.');
     }
-    last = { c: data, t: $('title').value.trim() };
-    $('rem').checked = true;
-    saveCode();
+    last = { c: ref, t: $('title').value.trim() };
+    $('rem').checked = false;
     setUsed(used() + 1);
     quota();
     const note = { k: kind, t: last.t, b: $('body').value.trim() };
-    mailIn(note, $('formBox'), () => { $('formBox').classList.add('hide'); $('done').classList.remove('hide'); $('done').classList.add('pop'); typeCode(data); $('done').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('f').reset(); $('cnt').textContent = '0'; setTimeout(burst, 180); });
+    mailIn(note, $('formBox'), () => { $('formBox').classList.add('hide'); $('done').classList.remove('hide'); $('done').classList.add('pop'); typeCode(ref); $('done').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('f').reset(); $('cnt').textContent = '0'; setTimeout(burst, 180); });
 };
 
 const ago = d => { const t = (Date.now() - new Date(d)) / 1e3; return t < 60 ? 'just now' : t < 3600 ? Math.floor(t / 60) + 'm ago' : t < 86400 ? Math.floor(t / 3600) + 'h ago' : t < 604800 ? Math.floor(t / 86400) + 'd ago' : new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
@@ -168,7 +171,7 @@ function drawMine() {
         return setNotif(0);
     }
     let n = 0;
-    box.innerHTML = '<div class="mh"><h4 class="sub" style="margin:0">Your submissions on this device</h4><small class="mute">Only visible here</small></div><div class="ml">' + l.map(x => {
+    box.innerHTML = '<div class="mh"><h4 class="sub" style="margin:0">Your submissions on this device</h4><small class="mute">Only visible here</small><button type="button" class="mclear" data-clear="1">Clear all</button></div><div class="ml">' + l.map(x => {
         const d = MINE[x.c], f = d ? flag(x.c, d) : '';
         if (f)
             n++;
@@ -215,7 +218,16 @@ $('rem').onchange = saveCode;
 
 function openCode(c) { $('tcode').value = c; track(c).then(() => $('tres').scrollIntoView({ behavior: 'smooth', block: 'start' })); }
 
-$('mine').onclick = e => { const x = e.target.closest('[data-rm]'); if (x) {
+$('mine').onclick = e => {
+    if (e.target.closest('[data-clear]')) {
+        try {
+            localStorage.removeItem('vciCodes');
+            localStorage.removeItem('vciSeen');
+        }
+        catch (x) { }
+        MINE = {};
+        return drawMine();
+    } const x = e.target.closest('[data-rm]'); if (x) {
     const c = x.dataset.rm;
     try {
         localStorage.vciCodes = JSON.stringify(codes().filter(y => y.c != c));
@@ -250,6 +262,10 @@ async function track(code, quiet) {
     if (!quiet)
         r.innerHTML = '<p class="mute" style="margin-top:14px">Looking…</p>';
     const { data: s, error } = await sb.rpc('track_thread', { p_ref: code });
+    if (error && /too_many/.test(error.message)) {
+        r.innerHTML = '<p class="mute" style="margin-top:14px">Too many attempts. Please wait a few minutes and try again.</p>';
+        return;
+    }
     if (error || !s) {
         clearInterval(tmr);
         return r.innerHTML = `<p style="margin-top:16px">${error && error.message == 'setup' ? 'Not connected to Supabase yet.' : 'No submission found for that code. Double-check and try again.'}</p>`;
@@ -261,16 +277,17 @@ async function track(code, quiet) {
         drawMine();
     }
     const i = ST.indexOf(s.status), typed = ($('rbody') || {}).value || '', ms = s.messages || [];
-    r.innerHTML = `<div style="margin-top:20px" class="row"><h3>${esc(s.title)}</h3><span class="badge ${s.status}">${s.status}</span></div><p class="mute">${esc(s.kind)} · ${esc(s.category)} · sent ${new Date(s.created_at).toLocaleDateString()}${s.updated_at ? ' · last update ' + new Date(s.updated_at).toLocaleDateString() : ''}</p>` +
+    r.innerHTML = `<div style="margin-top:20px" class="row"><h3>${esc(s.title)}</h3><span class="badge ${esc(s.status).replace(/ /g, '')}">${esc(s.status)}</span></div><p class="mute">${esc(s.kind)} · ${esc(s.category)} · sent ${new Date(s.created_at).toLocaleDateString()}${s.updated_at ? ' · last update ' + new Date(s.updated_at).toLocaleDateString() : ''}</p>` +
         (s.status == 'Declined' ? `<div class="why"><b>Why this was declined</b><p>${esc(s.decline_reason || 'No reason was recorded.')}</p></div>` : `<div class="steps">${ST.map((x, k) => `<div class="${k <= i ? 'done' : ''}" style="--i:${k}">${x}</div>`).join('')}</div>`) +
         (s.response ? `<div class="card note"><b>Official reply</b><p>${esc(s.response)}</p></div>` : '') +
-        `<h4 class="sub">Conversation</h4><div class="chat" id="chat">${ms.length ? ms.map(m => `<div class="b ${m.from == 'student' ? 'me' : ''}"><span>${m.from == 'staff' ? 'Student Council' : 'You'} · ${ft(m.at)}</span>${m.body ? `<p>${esc(m.body)}</p>` : ''}${m.image && IMG.test(m.image) ? `<img src="${m.image}" alt="Photo from the council" loading="lazy" decoding="async" data-lb="1" tabindex="0" role="button" aria-label="View photo larger">` : ''}</div>`).join('') : '<p class="mute" style="font-size:.9rem">No messages yet. The council may post updates or photo proof here.</p>'}</div>` +
+        `<h4 class="sub">Conversation</h4><div class="chat" id="chat">${ms.length ? ms.map(m => `<div class="b ${m.from == 'student' ? 'me' : ''}"><span>${m.from == 'staff' ? 'Student Council' : 'You'} · ${ft(m.at)}</span>${m.body ? `<p>${esc(m.body)}</p>` : ''}${MEDIA.img(m.image, 'Photo from the council', 'data-lb="1" tabindex="0" role="button" aria-label="View photo larger"')}</div>`).join('') : '<p class="mute" style="font-size:.9rem">No messages yet. The council may post updates or photo proof here.</p>'}</div>` +
         (s.replies_open ? `<form id="rf" class="rf"><textarea id="rbody" maxlength="1000" required placeholder="Write a reply to the council…"></textarea><button class="btn" id="rsend">Send</button></form>` : `<p class="mute" style="font-size:.85rem;margin-top:12px">Replies are off for this message. The council can turn them on if they need more details from you.</p>`) +
         `<details class="tl"><summary class="sub" style="cursor:pointer">Progress history</summary><ul style="padding:0">${(s.events || []).map(e => `<li><b>${e.detail == 'Received' ? 'Received' : 'Status changed to ' + esc(e.detail)}</b> · ${ft(e.at)}</li>`).join('')}</ul></details>`;
     if ($('rbody'))
         $('rbody').value = typed;
     const c = $('chat');
     c.scrollTop = c.scrollHeight;
+    MEDIA.resolveStudent(r, code).then(() => { c.scrollTop = c.scrollHeight; });
     clearInterval(tmr);
     tmr = setInterval(() => { if (!document.hidden && !(($('rbody') || {}).value))
         track(tcur, true); }, 30000);
@@ -284,10 +301,11 @@ $('tres').addEventListener('submit', async (e) => {
     e.preventDefault();
     const b = $('rsend');
     b.disabled = true;
-    const { error } = await sb.rpc('student_reply', { p_ref: tcur, p_body: $('rbody').value.trim() });
+    const { data: rr, error: e0 } = await sb.rpc('student_reply', { p_ref: tcur, p_body: $('rbody').value.trim() });
+    const error = e0 || (rr && rr.ok === false ? { message: rr.error || 'failed' } : null);
     b.disabled = false;
     if (error)
-        return toast(/limit/.test(error.message) ? 'Daily reply limit reached for this message.' : /closed/.test(error.message) ? 'Replies are closed for this message.' : 'Could not send your reply.');
+        return toast(/too_many/.test(error.message) ? 'Too many attempts. Please wait a few minutes.' : /limit/.test(error.message) ? 'Daily reply limit reached for this message.' : /closed/.test(error.message) ? 'Replies are closed for this message.' : 'Could not send your reply.');
     $('rbody').value = '';
     await track(tcur, true);
     toast('Reply sent');
@@ -393,4 +411,4 @@ async function loadStats() {
 }
 
 loadStats();
-(async () => { const { data } = await sb.from('updates').select('*').eq('published', true).order('created_at', { ascending: false }).limit(12); UP = data || []; drawUp(); })();
+(async () => { const { data } = await sb.from('updates').select('id,title,body,category,outcome,action_date,image,pinned,created_at').eq('published', true).order('created_at', { ascending: false }).limit(12); UP = data || []; drawUp(); })();

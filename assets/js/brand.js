@@ -46,7 +46,7 @@
     }
     catch (e) { } apply(b); };
     window.BRAND = { D, get, set, apply, title: () => title(get()), async load(sb) { try {
-            const { data } = await sb.from('settings').select('*').limit(1), s = data && data[0];
+            const { data } = await sb.from('settings').select('id,school_name,short_name,council_name,logo,theme,theme_fx').limit(1), s = data && data[0];
             if (s)
                 set({ school_name: s.school_name, short_name: s.short_name, council_name: s.council_name, logo: s.logo, theme: s.theme || 'classic', theme_fx: s.theme_fx !== false });
         }

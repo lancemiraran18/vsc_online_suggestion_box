@@ -10,7 +10,7 @@
     const live = () => (BRAND.get().theme in T ? BRAND.get().theme : 'classic');
     const cur = () => chosen || THEME.applied();
     const fam = t => (t.font ? `'${t.font[0]}',${t.font[2]}` : "'Bricolage Grotesque',sans-serif");
-    const img = (src, cls) => (src ? `<img ${cls ? `class="${cls}" ` : ''}src="${src}" alt="" onerror="this.remove()">` : '');
+    const img = (src, cls) => (src ? `<img ${cls ? `class="${cls}" ` : ''}src="${src}" alt="" data-fallback="self">` : '');
 
     function loadFonts() {
         if (fontsLoaded)

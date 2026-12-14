@@ -614,3 +614,20 @@ body.stu .mc.new .badge {
 :root[data-theme=dark] body.stu nav {
   background: #151316;
 }
+
+/* ===== "Clear all" for saved codes ===== */
+body.stu .mclear {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+body.stu .mclear:hover {
+  color: var(--bad);
+}
